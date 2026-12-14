@@ -1,3 +1,12 @@
+/* Almoni (AAA) – local font files */
+@font-face { font-family: "Almoni"; src: url("assets/fonts/almoni-light-aaa.otf") format("opentype"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Almoni"; src: url("assets/fonts/almoni-regular-aaa.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Almoni"; src: url("assets/fonts/almoni-medium-aaa.otf") format("opentype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Almoni"; src: url("assets/fonts/almoni-demibold-aaa.otf") format("opentype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Almoni"; src: url("assets/fonts/almoni-bold-aaa.otf") format("opentype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Almoni"; src: url("assets/fonts/almoni-ultrabold-aaa.otf") format("opentype"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Almoni"; src: url("assets/fonts/almoni-black-aaa.otf") format("opentype"); font-weight: 900; font-style: normal; font-display: swap; }
+
 /* =========================================================
    4X4 · אופציה D · לילה ויום
    Desktop is a 1:1 build of the 1440px Figma frame.
@@ -23,7 +32,7 @@
   --u: min(1px, calc(100vw / 1440));
   --ease: cubic-bezier(.22, 1, .36, 1);
   --ease-io: cubic-bezier(.65, 0, .35, 1);
-  --font: "Heebo", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font: "Almoni", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
