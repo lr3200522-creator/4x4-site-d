@@ -147,7 +147,9 @@ ol { list-style: none; }
 .ln { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
 .ln > span { display: inline-flex; align-items: flex-end; transform: translateY(105%); transition: transform 1.1s var(--ease); }
 .headline__kicker { font-weight: 700; font-size: max(18px, calc(28 * var(--u))); line-height: 1.5; }
-.headline__big { font-weight: 800; font-size: calc(168 * var(--u)); line-height: 1; white-space: nowrap; }
+.headline__big { font-weight: 800; font-size: calc(168 * var(--u)); line-height: .8; white-space: nowrap; }
+/* Almoni has tall line metrics: tighter lines, with room inside the reveal mask so glyphs are not clipped */
+.headline__big.ln { padding-top: .08em; margin-top: -.08em; padding-bottom: .1em; margin-bottom: -.1em; }
 .headline__big--outline > span { color: transparent; -webkit-text-stroke: max(1.5px, calc(2 * var(--u))) #fff; }
 
 .loaded .ln > span { transform: none; }
