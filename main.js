@@ -8,11 +8,11 @@
 
   /* ---------- opening · שטח · מחיר · מיצוי ----------
      Figma prototype: each frame waits 1s (AFTER_DELAY), then Smart Animate 0.7s ease-in-out
-     to the next: שטח → מחיר → מיצוי → site. Shown once per browser session. */
+     to the next: שטח → מחיר → מיצוי → site. Plays on every visit (skip button / Esc to skip). */
   const intro = document.getElementById('intro');
   const HOLD = 1000, MOVE = 700;
-  let seen = null; try { seen = sessionStorage.getItem('introSeen'); } catch (e) {}
-  const forced = /[?&]intro\b/.test(location.search);
+  const seen = false;
+  const forced = true;
 
   const loadImg = (src) => new Promise((res) => { const i = new Image(); i.onload = i.onerror = res; i.src = src; });
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
