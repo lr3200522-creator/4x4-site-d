@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>4X4 · קמפיינים ממוקדים</title>
+<meta name="claude:search" content="Hebrew right-to-left landing page for a fundraising campaign agency, with an animated opening sequence (שטח, מחיר, מיצוי). Visitors scroll through a dark hero, a three-commitments section with large outlined numerals, campaign types, a filterable campaign marquee, an about section and a contact form. Night-and-day look with navy, white and pink accents, set in Heebo.">
+<meta name="description" content="קמפיינים ממוקדים לבתי כנסת, קופות צדקה ומוסדות. שטח, מחיר, מיצוי.">
+<meta name="theme-color" content="#0e0e1a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/hero-band.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">דלגו לתוכן</a>
+
+<!-- ============ INTRO · שטח · מחיר · מיצוי (Figma: B · פתיח · שטח מחיר מיצוי 0–3) ============ -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro__word" data-step="0">
+    <span class="intro__big" style="--img:url(assets/intro-shetach.jpg)">שטח</span>
+    <span class="intro__sub">מכירים את הקהילה מבפנים</span>
+  </div>
+  <div class="intro__word" data-step="1">
+    <span class="intro__big" style="--img:url(assets/model-talk.png)">מחיר</span>
+    <span class="intro__sub">בלי רווח מהספקים</span>
+  </div>
+  <div class="intro__word" data-step="2">
+    <span class="intro__big" style="--img:url(assets/intro-mitzui.jpg)">מיצוי</span>
+    <span class="intro__sub">עד שהכסף נגבה בפועל</span>
+  </div>
+  <p class="intro__count" dir="ltr"><span class="intro__n">01</span> / 03</p>
+  <button class="intro__skip" type="button">דלגו ←</button>
+</div>
+
+<!-- ============ MENU OVERLAY ============ -->
+<div class="nav" id="nav" aria-hidden="true">
+  <button class="nav__close" type="button" data-close aria-label="סגירת התפריט"><span>סגירה</span><span class="nav__x" aria-hidden="true"></span></button>
+  <nav class="nav__inner" aria-label="ניווט ראשי">
+    <a href="#commit" data-close>מה אנחנו מתחייבים</a>
+    <a href="#model" data-close>המודל שלנו</a>
+    <a href="#types" data-close>סוגי קמפיינים</a>
+    <a href="#campaigns" data-close>הקמפיינים שלנו</a>
+    <a href="#about" data-close>מי אנחנו</a>
+    <a href="#contact" data-close>יצירת קשר</a>
+  </nav>
+</div>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="hero__band" aria-hidden="true"><img src="assets/hero-band.png" alt="" width="1240" height="960"></div>
+  <div class="hero__vignette" aria-hidden="true"></div>
+
+  <div class="topbar">
+    <a class="topbar__logo" href="#top" aria-label="4X4 · לעמוד הבית"><img src="assets/logo.png" alt="4X4 · חזק בשטח בשבילך" width="148" height="70"></a>
+    <div class="topbar__actions">
+      <a class="login" href="#">כניסה ללקוחות <span class="login__dot" aria-hidden="true"></span></a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">
+        <span class="menu-btn__label">תפריט</span>
+        <span class="burger" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="hero__content">
+    <h1 class="headline">
+      <span class="headline__kicker ln"><span>יש לנו משימה אחת:</span></span>
+      <span class="headline__big ln"><span>להזיז</span></span>
+      <span class="headline__big headline__big--outline ln"><span>את השטח</span></span>
+      <span class="headline__big ln"><span>שלכם<i class="dot dot--hero" aria-hidden="true"></i></span></span>
+    </h1>
+    <p class="hero__sub fade-up" style="--d:.95s">קמפיינים ממוקדים לבתי כנסת, קופות צדקה ומוסדות.<br>שטח, מחיר, מיצוי. בלי סיסמאות.</p>
+    <div class="hero__ctas fade-up" style="--d:1.1s">
+      <a class="ulink" href="#campaigns">לקמפיינים שלנו</a>
+      <a class="btn" href="#contact"><span>בואו נדבר על הקמפיין שלכם</span><span class="arr" aria-hidden="true">←</span></a>
+    </div>
+  </div>
+
+  <a class="scroll-badge" href="#commit" aria-label="גללו למטה">
+    <svg viewBox="0 0 130 130" aria-hidden="true">
+      <defs><path id="circ" d="M65,65 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs>
+      <text><textPath href="#circ" textLength="320">גללו למטה · גללו למטה ·</textPath></text>
+    </svg>
+    <span class="scroll-badge__arrow" aria-hidden="true">↓</span>
+  </a>
+</header>
+
+<main id="main">
+
+<!-- ============ STATEMENT ============ -->
+<section class="statement">
+  <div class="wrap">
+    <h2 class="statement__big">
+      <span class="outline outline--dark reveal">התחייבות על הנייר</span>
+      <span class="reveal" style="--d:.12s">זה עוד לא כסף<i class="dot dot--md" aria-hidden="true"></i></span>
+    </h2>
+    <p class="statement__p reveal" style="--d:.24s">הליווי שלנו הוא לא עד שהערב נגמר, אנחנו סופרים אתכם את הכסף שנכנס לקופה, כל קמפיין שלנו נמדד לפי הגבייה בפועל.</p>
+  </div>
+</section>
+
+<!-- ============ THREE THINGS ============ -->
+<section class="commit" id="commit">
+  <div class="wrap">
+    <h2 class="h2 h2--dark">
+      <span class="h2__light reveal">שלושה דברים</span>
+      <span class="hl reveal" style="--d:.1s"><span>שאנחנו מתחייבים אליהם</span></span>
+    </h2>
+    <div class="rows">
+      <article class="row reveal">
+        <div class="row__title"><span class="row__num" aria-hidden="true">1</span><h3>שטח</h3><span class="pill pill--yellow">הנעת שטח</span></div>
+        <p class="row__desc">אנחנו מכירים את הקהילה מבפנים. יורדים לשטח, נפגשים עם כל קבוצה בנפרד, צעירים, אברכים ומבוגרים, ומניעים את כולם לפעולה.</p>
+      </article>
+      <article class="row reveal">
+        <div class="row__title"><span class="row__num" aria-hidden="true">2</span><h3>מחיר</h3><span class="pill pill--pink">יותר כסף נשאר במוסד</span></div>
+        <p class="row__desc">אנחנו שומרים על עלות נמוכה בכל שלב בקמפיין, לא רק באירוע. בלי רווח על ספקים, עם אנשי מקצוע טובים במחירים מוזלים. בשורה התחתונה, יותר מכל שקל שנתרם נשאר אצלכם.</p>
+      </article>
+      <article class="row reveal">
+        <div class="row__title"><span class="row__num" aria-hidden="true">3</span><h3>מיצוי</h3><span class="pill pill--violet">כסף אמיתי</span></div>
+        <p class="row__desc">התחייבות על הנייר לא מספיקה לנו. אנחנו מלווים עד שהכסף נגבה בפועל, ברובו במזומן, ולא רק בהוראות קבע.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODEL ============ -->
+<section class="model" id="model">
+  <div class="wrap model__row">
+    <div class="model__steps">
+      <header class="model__head">
+        <p class="kicker reveal">המודל שלנו</p>
+        <h2 class="model__title reveal" style="--d:.08s">חמישה צעדים<i class="dot dot--sm" aria-hidden="true"></i></h2>
+        <p class="model__subtitle reveal" style="--d:.16s">ככה מזיזים קהילה שלמה</p>
+      </header>
+      <ol class="steps">
+        <li class="step reveal"><span class="step__n">01</span><div><h3>הבנת בסיס</h3><p>היכרות מעמיקה עם הקהילה, על מגזריה, קהילותיה ועדותיה.</p></div></li>
+        <li class="step reveal" style="--d:.06s"><span class="step__n">02</span><div><h3>ירידה לשטח</h3><p>תחקיר שטח יסודי מהבנת האתגרים, נקודות החוזק והחולשה.</p></div></li>
+        <li class="step reveal" style="--d:.12s"><span class="step__n">03</span><div><h3>פתרונות מותאמים</h3><p>אסטרטגיה מחוץ לקופסה, לפי אופי הארגון והקהל.</p></div></li>
+        <li class="step reveal" style="--d:.18s"><span class="step__n">04</span><div><h3>ליווי צמוד</h3><p>איתכם לאורך כל הדרך, מניעים את הקהילה לפעולה.</p></div></li>
+        <li class="step reveal" style="--d:.24s"><span class="step__n">05</span><div><h3>חתירה ליעדים</h3><p>יעדים ברורים וריאליים, ולוחות זמנים שעומדים בהם.</p></div></li>
+      </ol>
+    </div>
+    <figure class="model__photo reveal-img">
+      <img src="assets/model-talk.png" alt="שיחה בשטח עם אנשי הקהילה" loading="lazy" width="500" height="640">
+    </figure>
+  </div>
+</section>
+
+<!-- ============ CAMPAIGN TYPES ============ -->
+<section class="types" id="types">
+  <div class="wrap">
+    <div class="types__head">
+      <h2 class="h2">
+        <span class="h2__light reveal">איזה קמפיין</span>
+        <span class="hl reveal" style="--d:.1s"><span>אתם מתכננים?</span></span>
+      </h2>
+      <p class="types__lead reveal" style="--d:.2s">בחרו את סוג הקמפיין, ונראה לכם בדיוק איך אנחנו עובדים בו.</p>
+    </div>
+
+    <article class="tcard reveal">
+      <div class="tcard__img"><img src="assets/type-dinner.png" alt="" loading="lazy"></div>
+      <div class="tcard__txt">
+        <div class="tcard__top"><h3>דינר</h3><span class="pill pill--pink pill--dark">מיצוי</span></div>
+        <p>לבתי כנסת ומוסדות שבונים או מרחיבים. כסף מיידי ואמיתי, לא רק התחייבויות.</p>
+        <a class="plink" href="#contact" data-type="דינר"><span>דברו איתנו על דינר</span><span class="arr" aria-hidden="true">←</span></a>
+      </div>
+    </article>
+    <article class="tcard reveal">
+      <div class="tcard__img"><img src="assets/type-standing.png" alt="" loading="lazy"></div>
+      <div class="tcard__txt">
+        <div class="tcard__top"><h3>הוראות קבע</h3><span class="pill pill--yellow pill--dark">שטח + אסטרטגיה</span></div>
+        <p>לקופות צדקה וקהילות. החתמה המונית בשיטה שפיצחנו, ובדרך כלל ליעד תוך כשלושה חודשים.</p>
+        <a class="plink" href="#contact" data-type="הוראות קבע"><span>דברו איתנו על הוראות קבע</span><span class="arr" aria-hidden="true">←</span></a>
+      </div>
+    </article>
+    <article class="tcard reveal">
+      <div class="tcard__img"><img src="assets/type-crowd.png" alt="" loading="lazy"></div>
+      <div class="tcard__txt">
+        <div class="tcard__top"><h3>גיוס המונים</h3><span class="pill pill--violet pill--dark">הנעת שטח</span></div>
+        <p>למוסדות שמגייסים מקהל רחב. מפעילים את כל הקהילה, לא רק את התורמים הגדולים.</p>
+        <a class="plink" href="#contact" data-type="גיוס המונים"><span>דברו איתנו על גיוס המונים</span><span class="arr" aria-hidden="true">←</span></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ OUR CAMPAIGNS · TILTED BAND ============ -->
+<section class="campaigns" id="campaigns">
+  <div class="wrap campaigns__head">
+    <h2 class="h2"><span class="hl reveal"><span>הקמפיינים שלנו</span></span></h2>
+    <div class="filters reveal" style="--d:.1s" role="group" aria-label="סינון קמפיינים">
+      <button class="filter is-active" data-filter="all" aria-pressed="true">הכל</button>
+      <button class="filter" data-filter="dinner" aria-pressed="false">דינר</button>
+      <button class="filter" data-filter="standing" aria-pressed="false">הוראות קבע</button>
+      <button class="filter" data-filter="crowd" aria-pressed="false">גיוס המונים</button>
+    </div>
+  </div>
+
+  <div class="tilt" aria-label="רשימת קמפיינים">
+    <div class="tilt__rot">
+      <div class="tilt__words" aria-hidden="true">
+        <div class="tilt__words-track">
+          <span>דינר  /  הוראות קבע  /  גיוס המונים  /  דינר  /  הוראות קבע  /  גיוס המונים  /&nbsp;</span>
+          <span>דינר  /  הוראות קבע  /  גיוס המונים  /  דינר  /  הוראות קבע  /  גיוס המונים  /&nbsp;</span>
+        </div>
+      </div>
+      <div class="tilt__cards">
+        <div class="tilt__track" id="tiltTrack"><!-- cards injected by JS --></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="wrap about__row">
+    <div class="about__text">
+      <p class="kicker reveal">למה קוראים לנו 4X4</p>
+      <h2 class="about__quote">
+        <span class="reveal" style="--d:.06s">״הצלחתם כי אתם</span>
+        <b class="reveal" style="--d:.12s">יודעים להזיז</b>
+        <b class="outline outline--dark reveal" style="--d:.18s">את השטח״</b>
+      </h2>
+      <p class="about__p reveal" style="--d:.24s">ככה אמר לנו ראש ישיבה שעבר אלינו מחברה אחרת, אחרי שהקמפיין שלו הצליח פי שניים.<br>כמו רכב 4X4, אנחנו עוברים בכל שטח, כל קהילה, כל עדה וכל מוסד.</p>
+      <div class="names reveal" style="--d:.3s">
+        <div><strong>ישראל ברזיקובסקי</strong><span>יועץ אסטרטגי · מגזר חרדי</span></div>
+        <div><strong>שמעון דייויס</strong><span>יועץ אסטרטגי · מגזר חרדי</span></div>
+      </div>
+    </div>
+    <div class="founders">
+      <figure class="founder founder--2 reveal-img"><img src="assets/founder2.png" alt="שמעון דייויס" loading="lazy"></figure>
+      <figure class="founder founder--1 reveal-img" style="--d:.15s"><img src="assets/founder1.png" alt="ישראל ברזיקובסקי" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="wrap contact__row">
+    <div class="contact__info">
+      <h2 class="contact__title">
+        <span class="reveal">בואו נזיז</span>
+        <span class="outline outline--white reveal" style="--d:.1s">את השטח שלכם<i class="dot dot--md" aria-hidden="true"></i></span>
+      </h2>
+      <div class="people reveal" style="--d:.2s">
+        <a href="tel:0527135362"><span>שמעון דייויס</span><strong dir="ltr">052-713-5362</strong></a>
+        <a href="tel:0506883099"><span>ישראל ברזיקובסקי</span><strong dir="ltr">050-688-3099</strong></a>
+      </div>
+      <a class="email reveal" style="--d:.28s" href="mailto:4x4x800@gmail.com">4x4x800@gmail.com</a>
+    </div>
+
+    <form class="form reveal" style="--d:.15s" id="contactForm" novalidate>
+      <label class="field"><span class="sr">שם מלא</span><input name="name" type="text" placeholder="שם מלא" autocomplete="name" required></label>
+      <label class="field"><span class="sr">שם הארגון</span><input name="org" type="text" placeholder="שם הארגון" autocomplete="organization"></label>
+      <label class="field"><span class="sr">טלפון</span><input name="phone" type="tel" placeholder="טלפון" autocomplete="tel" inputmode="tel" required></label>
+      <fieldset class="ctype">
+        <legend>סוג הקמפיין</legend>
+        <div class="ctype__pills">
+          <label><input type="radio" name="type" value="דינר" checked><span>דינר</span></label>
+          <label><input type="radio" name="type" value="הוראות קבע"><span>הוראות קבע</span></label>
+          <label><input type="radio" name="type" value="גיוס המונים"><span>גיוס המונים</span></label>
+        </div>
+      </fieldset>
+      <button class="submit" type="submit"><span>שליחה</span><span class="arr" aria-hidden="true">←</span></button>
+      <p class="form__msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer__r">
+    <img src="assets/logo.png" alt="4X4" width="110" height="52" loading="lazy">
+    <p>להתראות, בשטח המופלא שלכם.</p>
+  </div>
+  <nav class="footer__links" aria-label="קישורים משפטיים">
+    <span>© 4X4 קמפיינים ממוקדים</span>
+    <a href="#">מדיניות פרטיות</a>
+    <a href="#">הצהרת נגישות</a>
+  </nav>
+</footer>
+
+<!-- ============ STICKY BUTTONS ============ -->
+<div class="sticky">
+  <a class="sticky__btn sticky__btn--phone" href="tel:0506883099" aria-label="התקשרו אלינו"><img src="assets/icon-phone.svg" alt="" width="26" height="26"></a>
+  <a class="sticky__btn sticky__btn--wa" href="https://wa.me/972506883099" target="_blank" rel="noopener" aria-label="כתבו לנו בוואטסאפ"><img src="assets/icon-whatsapp.svg" alt="" width="30" height="30"></a>
+</div>
+
+<script src="main.js" defer></script>
+</body>
+</html>
