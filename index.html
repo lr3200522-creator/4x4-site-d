@@ -239,6 +239,63 @@ html.menu-open,html.menu-open body{overflow:hidden}
 .camp h3{font-weight:700;font-size:22px;line-height:1.5;color:var(--ink-2);white-space:nowrap}
 .t-dinner{color:var(--pink)} .t-standing{color:#c79a12} .t-crowd{color:var(--purple)}
 
+/* card arrow button (only on campaigns with details) */
+.camp__more{position:absolute;left:22px;bottom:22px;width:46px;height:46px;border-radius:50%;background:var(--ink-2);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(21,16,42,.25);transition:background-color .3s,transform .4s var(--ease),box-shadow .4s var(--ease)}
+.camp__more svg{transition:transform .4s var(--ease)}
+.camp__more:hover{background:var(--pink);transform:scale(1.08);box-shadow:0 12px 26px rgba(219,76,153,.45)}
+.camp__more:hover svg{transform:translateX(-3px)}
+.camp__more::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid rgba(219,76,153,.55);animation:ring 2.6s var(--ease) infinite}
+.camp.is-dim .camp__more{pointer-events:none}
+
+/* ===== Campaign popup ===== */
+html.modal-open,html.modal-open body{overflow:hidden}
+.cm{padding:40px;border:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;overflow:auto;display:none}
+.cm[open]{display:grid}
+.cm::backdrop{background:rgba(14,8,30,.72);backdrop-filter:blur(6px);opacity:0;transition:opacity .4s}
+.cm.is-in::backdrop{opacity:1}
+.cm__box{position:relative;width:1040px;margin:auto;display:grid;grid-template-columns:1fr 480px;background:#fff;border-radius:32px;overflow:hidden;box-shadow:0 40px 100px rgba(13,0,38,.45);color:var(--ink);opacity:0;transform:translateY(30px) scale(.97);transition:opacity .45s var(--ease),transform .6s var(--ease)}
+.cm.is-in .cm__box{opacity:1;transform:none}
+.cm__close{position:absolute;top:18px;left:18px;z-index:3;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 6px 16px rgba(0,0,0,.18);transition:transform .3s var(--ease)}
+.cm__close span::before,.cm__close span::after{content:"";position:absolute;top:21px;left:13px;width:18px;height:2px;border-radius:2px;background:var(--ink)}
+.cm__close span::before{transform:rotate(45deg)}.cm__close span::after{transform:rotate(-45deg)}
+.cm__close:hover{transform:rotate(90deg)}
+.cm__gallery{order:2;background:var(--night-900);padding:14px;display:flex;flex-direction:column;gap:10px}
+.cm__main{position:relative;flex:1;min-height:420px;border-radius:22px;overflow:hidden}
+.cm__main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cm__main img.swap{animation:cmswap .6s var(--ease)}
+@keyframes cmswap{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+.cm__thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cm__thumbs button{height:86px;border-radius:14px;overflow:hidden;opacity:.55;outline-offset:2px;transition:opacity .3s}
+.cm__thumbs button[aria-current],.cm__thumbs button:hover{opacity:1}
+.cm__thumbs button[aria-current]{box-shadow:0 0 0 2px var(--pink)}
+.cm__thumbs img{width:100%;height:100%;object-fit:cover}
+.cm__body{padding:44px 44px 40px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.cm__meta{display:flex;gap:16px;align-items:center}
+.cm__type{font-weight:700;font-size:15px}
+.cm__st{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--muted)}
+.cm__st i{width:8px;height:8px;border-radius:50%;background:#b5afc4}.cm__st i.on{background:#2fa45a}
+.cm__name{font-weight:800;font-size:44px;line-height:1}
+.cm__period{font-size:15px;color:var(--muted);margin-top:-6px}
+.cm__text{font-weight:300;font-size:18px;line-height:1.5;color:rgba(22,19,42,.8)}
+.cm__money{width:100%;margin-top:6px;padding:22px;border-radius:20px;background:var(--mist-2);border:1px solid var(--card-line)}
+.cm__nums{display:flex;justify-content:space-between;align-items:flex-end}
+.cm__nums p{display:flex;flex-direction:column;line-height:1.2}
+.cm__nums span{font-size:14px;color:var(--muted)}
+.cm__raised b{font-weight:800;font-size:38px;direction:ltr;unicode-bidi:isolate}
+.cm__goal{align-items:flex-end}
+.cm__goal b{font-weight:700;font-size:22px;color:rgba(22,19,42,.7);direction:ltr;unicode-bidi:isolate}
+.cm__nums small{font-size:.45em;font-weight:500;color:var(--muted)}
+.cm__bar{position:relative;height:10px;margin-top:14px;border-radius:10px;background:#e4dfee;overflow:hidden}
+.cm__bar i{position:absolute;inset:0 0 0 auto;width:0;border-radius:10px;background:var(--brand-grad);transition:width 1.4s var(--ease) .25s}
+.cm.is-in .cm__bar i{width:var(--w)}
+.cm__pctrow{margin-top:8px;font-size:14px;color:var(--muted)}
+.cm__pct{font-weight:800;color:var(--pink)}
+.cm__stats{width:100%;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.cm__stats div{display:flex;flex-direction:column;padding:14px 16px;border-radius:16px;border:1px solid var(--card-line)}
+.cm__stats b{font-weight:800;font-size:26px;line-height:1.2;color:var(--purple)}
+.cm__stats span{font-size:14px;color:var(--muted)}
+.cm__cta{margin-top:6px}
+
 /* ===== 7 · About (option 2 layout) ===== */
 .about{background:#fff}
 .about .wrap{height:1018px}
@@ -527,6 +584,18 @@ body.at-contact .sticky{opacity:0;pointer-events:none} /* the contact section ha
   .founder strong{font-size:17px}
   .founder figcaption span{font-size:12px}
 
+  /* campaign popup: full-screen sheet */
+  .cm{padding:0}
+  .cm__box{width:100%;margin:0;min-height:100%;grid-template-columns:1fr;border-radius:0}
+  .cm__gallery{order:0}
+  .cm__main{min-height:260px}
+  .cm__thumbs button{height:64px}
+  .cm__body{padding:26px var(--gut) 34px}
+  .cm__name{font-size:34px}
+  .cm__raised b{font-size:30px}
+  .cm__cta{width:100%;justify-content:center}
+  .camp__more{width:42px;height:42px}
+
   /* contact */
   .contact .wrap{height:auto;padding-block:72px 56px;display:flex;flex-direction:column;gap:36px}
   .contact .xbg{width:620px;height:auto;top:-40px;left:-280px}
@@ -753,6 +822,33 @@ body.at-contact .sticky{opacity:0;pointer-events:none} /* the contact section ha
   </div>
 </section>
 
+<!-- Campaign popup (filled from CAMPAIGNS[i].details) -->
+<dialog class="cm" id="campModal" aria-labelledby="cmName">
+  <div class="cm__box">
+    <button class="cm__close" type="button" aria-label="סגירה"><span aria-hidden="true"></span></button>
+    <div class="cm__gallery">
+      <figure class="cm__main"><img src="" alt=""></figure>
+      <div class="cm__thumbs"></div>
+    </div>
+    <div class="cm__body">
+      <div class="cm__meta"><span class="cm__type"></span><span class="cm__st"></span></div>
+      <h3 class="cm__name" id="cmName"></h3>
+      <p class="cm__period"></p>
+      <p class="cm__text"></p>
+      <div class="cm__money">
+        <div class="cm__nums">
+          <p class="cm__raised"><span>גויס</span><b></b></p>
+          <p class="cm__goal"><span>היעד</span><b></b></p>
+        </div>
+        <div class="cm__bar" role="progressbar" aria-label="אחוז מהיעד" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+        <p class="cm__pctrow"><span class="cm__pct"></span> מהיעד</p>
+      </div>
+      <div class="cm__stats"></div>
+      <a class="btn btn-pink cm__cta" href="#contact" onclick="document.getElementById('campModal').close()"><span>רוצים קמפיין כזה?</span><span aria-hidden="true">←</span></a>
+    </div>
+  </div>
+</dialog>
+
 <!-- 7 · About -->
 <section class="about" id="about">
   <div class="wrap">
@@ -822,23 +918,77 @@ const words=Array.from({length:12},(_,i)=>seq[i%3]);
 const mq=words.map(w=>`<span class="w outline">${w}</span><img class="x" src="assets/marquee-x.svg" alt="">`).join('');
 document.querySelectorAll('.marquee .track').forEach(t=>t.innerHTML=mq);
 
-/* Campaigns — replace with live data (no amounts, no donor names) */
+/* Campaigns — replace with live data (no donor names).
+   A campaign with `details` gets an arrow button on its card that opens the popup.
+   The figures below are placeholders for the design, not real campaign results. */
 const TYPES={dinner:['דינר','t-dinner'],standing:['הוראות קבע','t-standing'],crowd:['גיוס המונים','t-crowd']};
 const CAMPAIGNS=[
-  {name:'שם המוסד',type:'dinner',active:true},
+  {name:'שם המוסד',type:'dinner',active:true,details:{
+    period:'אדר – ניסן תשפ״ו',
+    text:'דינר לבניית היכל בית המדרש החדש. נפגשנו עם כל קבוצה בקהילה בנפרד, וליווינו את ההנהלה עד שהכסף נכנס לקופה.',
+    goal:1500000,raised:1720000,
+    stats:[['420','משתתפים בדינר'],['86%','נגבה במזומן'],['6','שבועות הכנה'],['38','מתנדבים בשטח']],
+    photos:['assets/campaigns/c-dinner.jpg','assets/campaigns/c-hall.jpg','assets/campaigns/c-talk.jpg']}},
   {name:'שם המוסד',type:'standing',active:false},
-  {name:'שם המוסד',type:'crowd',active:false},
+  {name:'שם המוסד',type:'crowd',active:false,details:{
+    period:'טבת תשפ״ו · 36 שעות',
+    text:'גיוס המונים שהפעיל את כל הקהילה, לא רק את התורמים הגדולים. כל קבוצה קיבלה יעד משלה.',
+    goal:800000,raised:912000,
+    stats:[['2,140','תורמים'],['36','שעות קמפיין'],['426 ₪','תרומה ממוצעת'],['24','קבוצות שטח']],
+    photos:['assets/type-crowd.jpg','assets/campaigns/c-field.jpg','assets/campaigns/c-talk.jpg']}},
   {name:'שם המוסד',type:'dinner',active:true},
-  {name:'שם המוסד',type:'standing',active:false},
+  {name:'שם המוסד',type:'standing',active:false,details:{
+    period:'חשוון – שבט תשפ״ו',
+    text:'החתמה המונית על הוראות קבע לקופת הצדקה, בשיטה שפיצחנו. הגענו ליעד תוך פחות משלושה חודשים.',
+    goal:60000,raised:64500,unit:'לחודש',
+    stats:[['1,180','הוראות קבע חדשות'],['11','שבועות'],['55 ₪','ממוצע לחודש'],['97%','הוראות פעילות']],
+    photos:['assets/type-standing.jpg','assets/campaigns/c-field.jpg','assets/campaigns/c-hall.jpg']}},
   {name:'שם המוסד',type:'crowd',active:false},
   {name:'שם המוסד',type:'dinner',active:true},
 ];
+const ARROW='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 document.querySelector('.band').insertAdjacentHTML('beforeend',CAMPAIGNS.map((c,i)=>`
-  <article class="camp${i%2?' low':''}" data-type="${c.type}" style="left:${i*330}px">
+  <article class="camp${i%2?' low':''}${c.details?' has-more':''}" data-type="${c.type}" style="left:${i*330}px">
     <div class="logo-slot">${c.logo?`<img src="${c.logo}" alt="${c.name}">`:'לוגו המוסד'}</div>
     <div class="meta"><span class="type ${TYPES[c.type][1]}">${TYPES[c.type][0]}</span><span class="st"><i class="${c.active?'on':''}" aria-hidden="true"></i>${c.active?'פעיל':'הסתיים'}</span></div>
     <h3>${c.name}</h3>
+    ${c.details?`<button class="camp__more" type="button" data-i="${i}" aria-haspopup="dialog" aria-label="פרטים על הקמפיין של ${c.name}">${ARROW}</button>`:''}
   </article>`).join(''));
+
+/* Campaign popup */
+const cm=document.getElementById('campModal');
+const ils=n=>'₪'+Math.round(n).toLocaleString('he-IL');
+function openCamp(i,btn){
+  const c=CAMPAIGNS[i],d=c.details,pct=Math.round(d.raised/d.goal*100);
+  cm.querySelector('.cm__type').textContent=TYPES[c.type][0];
+  cm.querySelector('.cm__type').className='cm__type '+TYPES[c.type][1];
+  cm.querySelector('.cm__st').innerHTML=`<i class="${c.active?'on':''}" aria-hidden="true"></i>${c.active?'פעיל':'הסתיים'}`;
+  cm.querySelector('.cm__name').textContent=c.name;
+  cm.querySelector('.cm__period').textContent=d.period;
+  cm.querySelector('.cm__text').textContent=d.text;
+  const u=d.unit?` <small>${d.unit}</small>`:'';
+  cm.querySelector('.cm__raised b').innerHTML=ils(d.raised)+u;
+  cm.querySelector('.cm__goal b').innerHTML=ils(d.goal)+u;
+  cm.querySelector('.cm__pct').textContent=pct+'%';
+  cm.querySelector('.cm__bar').setAttribute('aria-valuenow',pct);
+  cm.querySelector('.cm__bar i').style.setProperty('--w',Math.min(pct,100)+'%');
+  cm.querySelector('.cm__stats').innerHTML=d.stats.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
+  const main=cm.querySelector('.cm__main img'),thumbs=cm.querySelector('.cm__thumbs');
+  main.src=d.photos[0];main.alt='תמונה מהקמפיין';
+  thumbs.innerHTML=d.photos.map((p,k)=>`<button type="button" aria-label="תמונה ${k+1}"${k?'':' aria-current="true"'}><img src="${p}" alt=""></button>`).join('');
+  thumbs.querySelectorAll('button').forEach((b,k)=>b.addEventListener('click',()=>{
+    thumbs.querySelectorAll('button').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','true');
+    main.classList.remove('swap');void main.offsetWidth;main.src=d.photos[k];main.classList.add('swap');
+  }));
+  cm.returnTo=btn;
+  cm.classList.remove('is-in');
+  cm.showModal();document.documentElement.classList.add('modal-open');
+  requestAnimationFrame(()=>cm.classList.add('is-in'));
+}
+document.querySelectorAll('.camp__more').forEach(b=>b.addEventListener('click',()=>openCamp(+b.dataset.i,b)));
+cm.querySelector('.cm__close').addEventListener('click',()=>cm.close());
+cm.addEventListener('click',e=>{if(e.target===cm)cm.close();}); // click on the backdrop
+cm.addEventListener('close',()=>{document.documentElement.classList.remove('modal-open');cm.classList.remove('is-in');cm.returnTo&&cm.returnTo.focus();});
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   const f=b.dataset.filter;
