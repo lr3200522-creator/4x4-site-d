@@ -2,42 +2,587 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>4X4 · קמפיינים ממוקדים</title>
-<meta name="claude:search" content="Hebrew right-to-left landing page for a fundraising campaign agency, with an animated opening sequence (שטח, מחיר, מיצוי). Visitors scroll through a dark hero, a three-commitments section with large outlined numerals, campaign types, a filterable campaign marquee, an about section and a contact form. Night-and-day look with navy, white and pink accents, set in Almoni.">
-<meta name="description" content="קמפיינים ממוקדים לבתי כנסת, קופות צדקה ומוסדות. שטח, מחיר, מיצוי.">
-<meta name="theme-color" content="#0e0e1a">
-<link rel="preload" as="font" type="font/otf" href="assets/fonts/almoni-ultrabold-aaa.otf" crossorigin>
-<link rel="preload" as="font" type="font/otf" href="assets/fonts/almoni-light-aaa.otf" crossorigin>
-<link rel="preload" as="image" href="assets/hero-band.png">
-<link rel="stylesheet" href="styles.css?v=3">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><!-- preview for client review: remove when this goes live on the real domain -->
+<title>4X4 · חזק בשטח בשבילך</title>
+<link rel="preload" href="assets/fonts/almoni-neue-400.otf" as="font" type="font/otf" crossorigin>
+<style>@font-face{font-family:"Almoni Neue";font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/almoni-neue-300.otf) format("opentype")}@font-face{font-family:"Almoni Neue";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/almoni-neue-400.otf) format("opentype")}@font-face{font-family:"Almoni Neue";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/almoni-neue-500.otf) format("opentype")}@font-face{font-family:"Almoni Neue";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/almoni-neue-600.otf) format("opentype")}@font-face{font-family:"Almoni Neue";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/almoni-neue-700.otf) format("opentype")}@font-face{font-family:"Almoni Neue";font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/almoni-neue-800.otf) format("opentype")}@font-face{font-family:"Almoni Neue";font-style:normal;font-weight:900;font-display:swap;src:url(assets/fonts/almoni-neue-900.otf) format("opentype")}@font-face{font-family:"Heebo";font-style:normal;font-weight:300 900;font-display:swap;src:url(assets/fonts/heebo-hebrew.woff2) format("woff2");unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F}@font-face{font-family:"Heebo";font-style:normal;font-weight:300 900;font-display:swap;src:url(assets/fonts/heebo-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}</style>
+<style>
+/* ===== Tokens (from Figma) ===== */
+:root{
+  --night-900:#170c2b;   /* base dark */
+  --night-800:#21113d;   /* tabs */
+  --night-700:#2a1850;   /* panels / inputs */
+  --night-line:#3d2a66;  /* dark borders */
+  --ink:#16132a;
+  --ink-2:#15102a;
+  --muted:#6c6680;
+  --pink:#db4c99;
+  --purple:#5c3f98;
+  --blue:#3f7cc0;
+  --yellow:#f2c94c;
+  --lilac:#b9a7f0;
+  --mist:#eee9fa;
+  --mist-2:#f6f4fa;
+  --card:#f5f3f9;
+  --card-line:#e6e1ee;
+  --brand-grad:linear-gradient(90deg,var(--blue) 0%,var(--purple) 50%,var(--pink) 100%);
+  --page:1440px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Almoni Neue','Heebo',sans-serif;background:var(--night-900);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block}
+.wrap{position:relative;width:var(--page);margin:0 auto}
+.nowrap{white-space:nowrap}
+.outline{color:transparent;-webkit-text-stroke:var(--sw,2px) var(--sc,#fff)}
+
+/* ===== Section title (light line + bold line with marker bar) ===== */
+.ttl{display:flex;flex-direction:column;align-items:flex-start}
+.ttl .l1{font-weight:300;line-height:.95;white-space:nowrap}
+.ttl .hl{position:relative;flex-shrink:0}
+.ttl .hl i{position:absolute;left:0;width:100%}
+.ttl .hl span{position:absolute;right:5px;top:0;font-weight:800;line-height:.95;white-space:nowrap}
+
+
+/* ===== Sticky contact buttons ===== */
+.sticky{position:fixed;left:51px;bottom:40px;display:flex;flex-direction:column;gap:10px;z-index:50}
+.sticky a{width:60px;height:60px;border-radius:30px;border:1px solid rgba(255,255,255,.18);box-shadow:0 6px 16px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center}
+.sticky .tel{background:var(--pink)}
+.sticky .wa{background:#25d366}
+
+/* ===== 1 · Hero ===== */
+.hero{background:radial-gradient(ellipse 720px 500px at 50% 50%,#3a1e6b 0%,#29154b 50%,#170c2b 100%) var(--night-900);overflow:hidden}
+.hero .wrap{height:1000px}
+.hero .logo{position:absolute;right:50px;top:34px;width:132px;height:62px;object-fit:contain}
+.hero .acts{position:absolute;left:50px;top:49px;display:flex;align-items:center;gap:40px;z-index:5}
+.login{display:inline-flex;align-items:center;gap:8px;background:var(--night-700);border-radius:100px;padding:10px 18px;font-weight:500;font-size:15px;line-height:1.5;color:#fff;white-space:nowrap}
+.login i{width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);transition:background .3s,border-color .3s}
+.login:hover i{background:#2fd46e;border-color:#2fd46e}
+.menu-btn{display:inline-flex;align-items:center;gap:14px;font-weight:500;font-size:17px;line-height:1.5;color:#fff;position:relative;z-index:120}
+.burger{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:26px}
+.burger i{display:block;height:2px;background:#fff;transition:transform .45s var(--ease),width .45s var(--ease)}
+.burger i:first-child{width:26px}.burger i:last-child{width:18px}
+.menu-btn:hover .burger i:last-child{width:26px}
+.menu-open .burger i:first-child{transform:translateY(4px) rotate(45deg);width:22px}
+.menu-open .burger i:last-child{transform:translateY(-4px) rotate(-45deg);width:22px}
+.hero .mark-outline{position:absolute;left:227px;top:229px;width:1000px;height:331.16px}
+.hero .mark{position:absolute;left:213px;top:215px;width:1000px;height:331.16px}
+.hero .scribble{position:absolute;left:185px;top:150px;width:110px;height:90px}
+.hero .dust{position:absolute}
+.hero h1{position:absolute;left:269px;top:585px;display:flex;align-items:flex-end;gap:22px;font-weight:800;font-size:104px;line-height:.95;color:#fff;white-space:nowrap}
+.hero h1 .dot{width:22px;height:22px}
+.hero .lead{position:absolute;left:360px;top:725px;width:720px;text-align:center;font-weight:300;font-size:22px;line-height:1.5;color:rgba(255,255,255,.82)}
+.hero .ctas{position:absolute;left:469px;top:830px;display:flex;gap:14px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:18px 34px;border-radius:14px;font-weight:700;font-size:18px;line-height:1.5;color:#fff;white-space:nowrap}
+.btn-pink{background:var(--pink)}
+.btn-ghost{border:1px solid rgba(255,255,255,.3)}
+
+/* ===== 2 · Marquee ===== */
+.marquee{height:66px;background:var(--night-900);border-top:.44px solid var(--night-line);border-bottom:.44px solid var(--night-line);overflow:hidden;display:flex;align-items:center}
+.marquee .track{display:flex;align-items:center;gap:17.6px;flex-shrink:0;padding-inline-end:17.6px;animation:mq 30s linear infinite}
+.marquee .w{--sw:.66px;--sc:rgba(255,255,255,.5);font-weight:800;font-size:42.24px;line-height:.95;white-space:nowrap}
+.marquee .x{width:17.6px;height:17.6px;flex-shrink:0}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.marquee .track{animation:none}}
+
+/* ===== 2b · Mission band (option 2 hero) ===== */
+.mdot{display:inline-block;flex:none;border-radius:50%;background:var(--pink)}
+.mission{background:#0e0e1a;overflow:hidden;color:#fff}
+.mission .wrap{height:805px;isolation:isolate}
+.mission__band{position:absolute;left:60px;top:0;width:1240px;height:960px;z-index:-2;clip-path:polygon(0 100%,0 100%,0 100%,0 100%);transition:clip-path 1.6s var(--ease-io) .05s}
+.mission__band img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 2.4s var(--ease)}
+.mission__vignette{position:absolute;inset:0 -200px;z-index:-1;pointer-events:none;background:linear-gradient(to left,rgba(14,14,26,.92) 0%,rgba(14,14,26,.55) 42%,rgba(14,14,26,0) 75%)}
+.mission__content{position:absolute;right:120px;top:64px;display:flex;flex-direction:column;align-items:flex-start}
+.headline{display:flex;flex-direction:column;align-items:flex-start}
+.ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.ln > span{display:inline-flex;align-items:flex-end;transform:translateY(105%);transition:transform 1.1s var(--ease)}
+.headline__kicker{font-weight:700;font-size:28px;line-height:1.5}
+.headline__big{font-weight:800;font-size:168px;line-height:1;white-space:nowrap}
+.headline__big.ln{padding-top:.04em;margin-top:-.04em}
+.headline__big--outline > span{color:transparent;-webkit-text-stroke:2px #fff}
+.headline .mdot{width:30px;height:30px;margin-inline-start:10px;margin-bottom:.12em;transform:scale(0);transition:transform .7s cubic-bezier(.34,1.8,.5,1) 1.15s}
+.mission__sub{margin-top:26px;width:640px;font-weight:300;font-size:24px;line-height:1.5;color:rgba(255,255,255,.85);opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease) .95s,transform .9s var(--ease) .95s}
+.mission.is-in .mission__band{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.mission.is-in .mission__band img{transform:none}
+.mission.is-in .ln > span{transform:none}
+.mission.is-in .ln:nth-child(2) > span{transition-delay:.13s}
+.mission.is-in .ln:nth-child(3) > span{transition-delay:.26s}
+.mission.is-in .ln:nth-child(4) > span{transition-delay:.39s}
+.mission.is-in .headline .mdot{transform:none}
+.mission.is-in .mission__sub{opacity:1;transform:none}
+.scroll-badge{position:absolute;left:201px;top:636px;width:130px;height:130px;display:grid;place-items:center;color:#fff;transform:scale(.6) rotate(-40deg);opacity:0;transition:transform 1s var(--ease) 1.3s,opacity 1s var(--ease) 1.3s}
+.mission.is-in .scroll-badge{transform:none;opacity:.8}
+.scroll-badge:hover{opacity:1!important}
+.scroll-badge svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;direction:ltr;animation:spin 16s linear infinite}
+.scroll-badge text{font-family:'Almoni Neue','Heebo',sans-serif;font-weight:500;font-size:14px;fill:rgba(255,255,255,.55);letter-spacing:1px}
+.scroll-badge__arrow{font-weight:700;font-size:22px;animation:bob 1.8s var(--ease-io) infinite}
+@keyframes bob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
+
+/* ===== 2c · Statement ===== */
+.statement{background:var(--mist-2);color:var(--ink)}
+.statement .wrap{height:620px;padding:160px 120px 0}
+.statement__big{display:flex;flex-direction:column;align-items:flex-start;font-weight:800;font-size:92px;line-height:1.05}
+.statement__big > span{display:inline-flex;align-items:flex-end;white-space:nowrap}
+.statement__big .outline{--sw:1.5px;--sc:var(--ink)}
+.statement__big .mdot{width:18px;height:18px;margin-inline-start:8px;margin-bottom:.14em}
+.statement__p{margin-top:40px;width:701px;font-weight:300;font-size:22px;line-height:1.5;color:rgba(22,19,42,.8)}
+
+/* ===== Menu overlay ===== */
+.menu{position:fixed;inset:0;z-index:110;background:rgba(23,12,43,.97);display:grid;place-items:center;clip-path:circle(0% at 6% 6%);visibility:hidden;transition:clip-path .8s var(--ease-io),visibility 0s .8s}
+.menu-open .menu{clip-path:circle(150% at 6% 6%);visibility:visible;transition:clip-path .8s var(--ease-io),visibility 0s}
+.menu__inner{display:flex;flex-direction:column;align-items:center;gap:10px}
+.menu__inner a{font-weight:800;font-size:clamp(34px,5vw,64px);line-height:1.2;color:#fff;opacity:0;transform:translateY(30px);transition:opacity .5s var(--ease),transform .5s var(--ease),color .3s}
+.menu__inner a:hover{color:var(--pink)}
+.menu-open .menu__inner a{opacity:1;transform:none}
+.menu-open .menu__inner a:nth-child(1){transition-delay:.25s}.menu-open .menu__inner a:nth-child(2){transition-delay:.3s}.menu-open .menu__inner a:nth-child(3){transition-delay:.35s}.menu-open .menu__inner a:nth-child(4){transition-delay:.4s}.menu-open .menu__inner a:nth-child(5){transition-delay:.45s}.menu-open .menu__inner a:nth-child(6){transition-delay:.5s}
+html.menu-open,html.menu-open body{overflow:hidden}
+.menu__close{position:absolute;top:52px;left:50px;display:inline-flex;align-items:center;gap:14px;font-weight:500;font-size:17px;line-height:1.5;color:#fff}
+.menu__x{position:relative;width:22px;height:22px}
+.menu__x::before,.menu__x::after{content:"";position:absolute;top:10px;left:0;width:22px;height:2px;background:#fff;transform:rotate(45deg);transition:transform .4s var(--ease)}
+.menu__x::after{transform:rotate(-45deg)}
+.menu__close:hover .menu__x::before{transform:rotate(135deg)}
+.menu__close:hover .menu__x::after{transform:rotate(45deg)}
+
+/* ===== 3 · Three commitments ===== */
+.commit{background:#fff}
+.commit .wrap{height:906px;padding:150px 216px 150px 120px;display:flex;flex-direction:column;gap:56px;align-items:flex-start}
+.commit .head{display:flex;justify-content:space-between;align-items:flex-end;width:100%}
+.commit .ttl .l1{font-size:68px;color:var(--ink)}
+.commit .ttl .hl{width:755px;height:65px}
+.commit .ttl .hl i{top:48.1px;height:12px;background:var(--brand-grad)}
+.commit .ttl .hl span{font-size:68px;color:var(--ink)}
+.commit .head p{width:300px;font-weight:300;font-size:19px;line-height:1.5;color:rgba(22,19,42,.75)}
+.commit .cards{display:flex;gap:24px;align-items:flex-start}
+.ccard{position:relative;width:352px;height:420px;background:var(--card);border:1px solid var(--card-line);border-radius:28px;box-shadow:0 20px 50px rgba(51,26,102,.08);overflow:hidden}
+.ccard .num{--sw:2px;--sc:rgba(22,19,42,.22);position:absolute;left:-21px;top:59px;font-weight:900;font-size:420px;line-height:.8;white-space:nowrap;direction:ltr}
+.ccard .v{position:absolute;right:35px;top:205px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.ccard.first .v{top:178px}
+.pill{display:inline-flex;align-items:center;padding:5px 14px;border-radius:100px;font-weight:700;font-size:14px;line-height:1.5;color:#fff;white-space:nowrap}
+.ccard h3{font-weight:800;font-size:64px;line-height:.95;color:var(--ink);white-space:nowrap}
+.ccard p{width:280px;font-weight:300;font-size:18px;line-height:1.5;color:rgba(22,19,42,.8)}
+
+/* ===== 4 · Our model ===== */
+.model{background:var(--mist)}
+.model .wrap{height:688px;padding:140px 120px;display:flex;flex-direction:column;gap:56px;align-items:flex-start}
+.model .ttl .l1{font-size:64px;color:var(--ink-2)}
+.model .ttl .hl{width:382px;height:61px}
+.model .ttl .hl i{top:41.48px;height:12.8px;background:var(--yellow)}
+.model .ttl .hl span{font-size:64px;color:var(--ink-2)}
+.steps{position:relative;width:1200px;height:230px}.steps ol{list-style:none}
+.steps .line{position:absolute;left:0;top:26px;width:1200px;height:20px}
+.step{position:absolute;top:0;width:220px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.step .n{width:68px;height:68px;border-radius:100px;background:#fff;box-shadow:0 8px 20px rgba(51,26,102,.1);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;line-height:1.5;color:var(--purple)}
+.step.last .n{background:var(--brand-grad);box-shadow:none;color:#fff}
+.step h3{width:220px;font-weight:700;font-size:26px;line-height:1.5;color:var(--ink-2)}
+.step p{width:210px;font-weight:300;font-size:16px;line-height:1.5;color:var(--muted)}
+
+/* ===== 5 · Campaign types ===== */
+.types{background:var(--night-900)}
+.types .wrap{height:954px;padding:150px 216px 150px 120px;display:flex;flex-direction:column;gap:40px;align-items:flex-start}
+.types .head{display:flex;justify-content:space-between;align-items:flex-end;width:100%}
+.types .ttl .l1{font-size:60px;color:#fff}
+.types .ttl .hl{width:398px;height:57px}
+.types .ttl .hl i{top:42.18px;height:10.2px;background:var(--brand-grad)}
+.types .ttl .hl span{font-size:60px;color:#fff}
+.tabs{display:flex;gap:8px;align-items:center;padding:6px;border-radius:16px;background:var(--night-800)}
+.tabs button{padding:12px 22px;border-radius:12px;font-weight:700;font-size:17px;line-height:1.5;color:rgba(255,255,255,.7);white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--brand-grad);color:#fff}
+.panel{position:relative;width:1104px;height:500px;background:var(--night-700);border:1px solid var(--night-line);border-radius:32px;overflow:hidden}
+.panel .xphoto{position:absolute;top:calc(12% - .76px);right:calc(60.14% + .2px);bottom:calc(12.89% - .74px);left:calc(5.43% - .89px);width:auto;height:auto}
+.panel .xphoto img{width:100%;height:100%}
+.pane{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
+.pane.is-active{opacity:1;visibility:visible;transition:opacity .6s ease}
+.pane .xphoto img{transition:transform 1.4s var(--ease)}
+.pane:not(.is-active) .xphoto img{transform:scale(1.08)}
+.x-mask{-webkit-mask:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgODg5LjQ3NCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+PHBhdGggZD0iTTAgMEgzMTQuMDM1TDQ1MC44NzcgMjA3LjAxOEw1ODUuOTY1IDBIOTAwTDYwOC43NzIgNDQ1LjYxNEw5MDAgODg5LjQ3NEg1ODUuOTY1TDQ1MC44NzcgNjg0LjIxMUwzMTQuMDM1IDg4OS40NzRIMEwyOTIuOTgyIDQ0NS42MTRMMCAwWiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==") no-repeat 0 0/100% 100%;mask:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgODg5LjQ3NCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+PHBhdGggZD0iTTAgMEgzMTQuMDM1TDQ1MC44NzcgMjA3LjAxOEw1ODUuOTY1IDBIOTAwTDYwOC43NzIgNDQ1LjYxNEw5MDAgODg5LjQ3NEg1ODUuOTY1TDQ1MC44NzcgNjg0LjIxMUwzMTQuMDM1IDg4OS40NzRIMEwyOTIuOTgyIDQ0NS42MTRMMCAwWiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==") no-repeat 0 0/100% 100%}
+.x-mask img{object-fit:cover}
+.panel .body{max-width:420px;font-weight:300;font-size:20px;line-height:1.5;color:rgba(255,255,255,.85)}
+.panel .cta{display:inline-flex;gap:10px;align-items:center;padding-bottom:6px;border-bottom:2px solid var(--pink);font-weight:700;font-size:18px;line-height:1.5;color:#fff}
+.panel .cta span{transition:transform .35s var(--ease)}
+.panel .cta:hover span{transform:translateX(-6px)}
+.panel .txt{position:absolute;right:63px;top:50px;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.panel .pill{background:var(--yellow);color:var(--night-900)}
+.panel .k{font-weight:300;font-size:56px;line-height:1.5;color:#fff;white-space:nowrap}
+.panel h3{font-weight:800;font-size:56px;line-height:1;color:#fff;white-space:nowrap}
+.panel ul{list-style:none;display:flex;flex-direction:column;gap:18px}
+.panel li{display:flex;gap:10px;align-items:center;font-size:18px;line-height:1.5;color:rgba(255,255,255,.85);white-space:nowrap}
+.panel li img{width:10px;height:10px}
+.panel .ghost{--sw:2px;--sc:rgba(255,255,255,.12);position:absolute;left:-41px;top:149px;font-weight:900;font-size:340px;line-height:.8;white-space:nowrap;pointer-events:none}
+
+/* ===== 6 · Our campaigns (tilted band) ===== */
+.camps{background:var(--mist-2);overflow:hidden}
+.camps .wrap{height:760px}
+.camps .head{position:absolute;left:120px;top:80px;width:1200px;display:flex;justify-content:space-between;align-items:flex-end;z-index:2}
+.camps .ttl .hl{width:470px;height:61px}
+.camps .ttl .hl i{top:41.48px;height:12.8px;background:var(--yellow)}
+.camps .ttl .hl span{font-size:64px;color:var(--ink-2)}
+.camps .ttl .sub{font-weight:300;font-size:17px;line-height:1.5;color:var(--muted);white-space:nowrap}
+.filters{display:flex;gap:8px;align-items:center}
+.filters button{padding:9px 18px;border-radius:100px;background:#fff;border:1px solid #e4dfee;font-weight:700;font-size:15px;line-height:1.5;color:var(--ink-2);white-space:nowrap}
+.filters button[aria-pressed="true"]{background:var(--ink-2);border-color:var(--ink-2);color:#fff}
+.band{position:absolute;left:-322.87px;top:403.79px;width:2400px;height:420px;transform:rotate(5deg);direction:ltr}
+.band .bg{--sw:1.5px;--sc:rgba(92,63,152,.16);position:absolute;right:-1713px;top:260px;font-weight:800;font-size:120px;line-height:1;white-space:pre;direction:rtl}
+.camp{position:absolute;top:0;width:300px;padding:22px;background:#fff;border-radius:24px;box-shadow:0 26px 50px rgba(51,26,102,.14);display:flex;flex-direction:column;gap:14px;align-items:flex-start;direction:rtl;transition:opacity .3s,filter .3s}
+.camp.low{top:40px}
+.camp.is-dim{opacity:.25;filter:grayscale(1)}
+.camp .logo-slot{width:100%;height:150px;border-radius:16px;background:var(--mist-2);display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1.5;color:#a9a3bc}
+.camp .meta{width:100%;display:flex;justify-content:space-between;align-items:center}
+.camp .type{font-weight:700;font-size:14px;line-height:1.5}
+.camp .st{display:flex;gap:6px;align-items:center;font-size:13px;line-height:1.5;color:var(--muted)}
+.camp .st i{width:8px;height:8px;border-radius:50%;background:#b5afc4}.camp .st i.on{background:#2fa45a}
+.camp h3{font-weight:700;font-size:22px;line-height:1.5;color:var(--ink-2);white-space:nowrap}
+.t-dinner{color:var(--pink)} .t-standing{color:#c79a12} .t-crowd{color:var(--purple)}
+
+/* ===== 7 · About (option 2 layout) ===== */
+.about{background:#fff}
+.about .wrap{height:1018px}
+.about__text{position:absolute;right:120px;top:230px;width:580px;display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.about .eyebrow{font-weight:700;font-size:20px;line-height:1.5;color:var(--pink);white-space:nowrap}
+.about .q{font-size:64px;line-height:.95;color:var(--ink);white-space:nowrap}
+.about .q1{font-weight:300}
+.about .q2,.about .q3{font-weight:800}
+.about .q3{--sw:1.5px;--sc:var(--ink);color:transparent}
+.about__p{width:560px;font-weight:300;font-size:20px;line-height:1.5;color:rgba(22,19,42,.78)}
+.names{display:flex;gap:40px;line-height:1.5;white-space:nowrap}
+.names > div,.founder figcaption{display:flex;flex-direction:column;gap:2px}
+.names strong,.founder strong{font-weight:700;font-size:19px;color:var(--ink)}
+.names span,.founder figcaption span{font-size:14px;color:rgba(22,19,42,.55)}
+.founder{position:absolute;display:flex;flex-direction:column;align-items:center;gap:20px}
+.founder figcaption{align-items:center;line-height:1.5;white-space:nowrap}
+.founder .pic{position:relative;display:block;overflow:hidden;width:260px;height:360px;border-radius:200px}
+.founder .pic img{position:absolute;top:0;max-width:none;transition:transform .8s var(--ease)}
+.founder--1{left:373px;top:313px}
+.founder--1 .pic img{height:111.11%;width:114.16%;left:-6.85%}
+.founder--2{left:147px;top:523px;gap:15.85px}
+.founder--2 .pic{width:206px;height:285.23px;border-radius:158.46px}
+.founder--2 .pic img{height:121.95%;width:140.25%;left:-19.64%}
+.founder:hover .pic img{transform:scale(1.05)}
+
+/* ===== 8 · Contact ===== */
+.contact{background:var(--night-900);overflow:hidden}
+.contact .wrap{height:720px}
+.contact .xbg{position:absolute;top:-122px;left:-222px;width:1144px;height:1130.62px;pointer-events:none}
+.contact .info{position:absolute;right:120px;top:170px;display:flex;flex-direction:column;gap:26px;align-items:flex-start;white-space:nowrap}
+.contact h2{display:flex;flex-direction:column;align-items:flex-start;font-weight:800;font-size:84px;line-height:.95;color:#fff}
+.contact h2 .r2{display:flex;align-items:flex-end;gap:8px}
+.contact h2 .mdot{width:20px;height:20px;margin-bottom:.1em}
+.contact .people{display:flex;gap:48px;align-items:flex-start}
+.contact .people a{display:flex;flex-direction:column;align-items:flex-start;line-height:1.5}
+.contact .people small{font-size:16px;color:rgba(255,255,255,.6)}
+.contact .people b{font-weight:700;font-size:26px;color:#fff;direction:ltr}
+.contact .mail{font-weight:500;font-size:20px;line-height:1.5;color:rgba(255,255,255,.8)}
+.form{position:absolute;left:120px;top:170px;width:460px;padding:36px;border-radius:28px;background:var(--night-900);box-shadow:0 30px 70px rgba(13,0,38,.5);display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.form h3{font-weight:700;font-size:24px;line-height:1.5;color:#fff;white-space:nowrap}
+.form input[type=text],.form input[type=tel]{width:100%;padding:15px 18px;border:0;border-radius:12px;background:var(--night-700);font:400 17px/1.5 'Almoni Neue','Heebo',sans-serif;color:#fff;outline:none}
+.form input::placeholder{color:rgba(255,255,255,.55)}
+.form input:focus-visible{box-shadow:0 0 0 2px var(--pink)}
+.form .pills{display:flex;gap:8px;align-items:center;border:0}
+.form .pills label{position:relative;cursor:pointer}
+.form .pills input{position:absolute;opacity:0;pointer-events:none}
+.form .pills span{display:inline-flex;padding:9px 16px;border-radius:100px;border:1px solid var(--night-line);font-weight:700;font-size:15px;line-height:1.5;color:#fff;white-space:nowrap}
+.form .pills input:checked + span{background:#fff;border-color:#fff;color:var(--night-900)}
+.form .pills input:focus-visible + span{box-shadow:0 0 0 2px var(--pink)}
+.form .submit{width:100%;justify-content:center;gap:10px;padding:18px 0}
+
+/* ===== 9 · Footer ===== */
+.footer{background:var(--night-900)}
+.footer .wrap{height:124px;padding:36px 120px;display:flex;justify-content:space-between;align-items:center}
+.footer .r{display:flex;gap:24px;align-items:flex-end}
+.footer .r img{width:110px;height:52px;object-fit:contain}
+.footer .r p{font-weight:500;font-size:18px;line-height:1.5;color:rgba(255,255,255,.85);white-space:nowrap}
+.footer nav{display:flex;gap:28px;align-items:center;font-size:14px;line-height:1.5;color:rgba(255,255,255,.5);white-space:nowrap}
+
+/* =====================================================================
+   MOTION
+   ===================================================================== */
+:root{--ease:cubic-bezier(.16,1,.3,1);--ease-io:cubic-bezier(.65,0,.35,1);--vh:100vh;--intro:1700px}
+
+/* ---- Intro: logo as a window (scroll-scrubbed) ---- */
+.intro-track{position:relative;height:calc(1000px + var(--intro))}
+.intro-track .hero{position:sticky;top:0}
+.intro{position:fixed;inset:0;z-index:60;background:var(--night-900);overflow:hidden;will-change:opacity}
+.intro-photo{position:absolute;inset:0;-webkit-mask:url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9Ijc2MCIgaGVpZ2h0PSIyNTEuNjc5IiB2aWV3Qm94PSIwIDAgNzYwIDI1MS42NzkiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+IDxwYXRoIGQ9Ik01OC4wNzk3IDBIMTkxLjYxM0wyNzQuNTEzIDEyNi4wODhMMjMzLjgwOCAxODguMTM4SDEzMi41NDFWMjUxLjY3OUg1OC4wNzk3VjE4OC4xMzhIMFYxMTMuMTgxSDU4LjA3OTdWMFpNMTMyLjU0MSA0NS4xNzMxTDE3Ny4yMTcgMTEzLjE4MUgxMzIuNTQxVjQ1LjE3MzFaTTI1Mi42NzEgMEgzNDEuNTI4TDM4MC4yNDggNTguNTc2MUw0MTguNDcyIDBINTA3LjMyOUw0MjQuOTI1IDEyNi4wODhMNTA3LjMyOSAyNTEuNjc5SDQxOC40NzJMMzgwLjI0OCAxOTMuNTk5TDM0MS41MjggMjUxLjY3OUgyNTIuNjcxTDMzNS41NzIgMTI2LjA4OEwyNTIuNjcxIDBaTTU2OC44ODMgMEg3MDIuNDE3VjExMy4xODFINzYwVjE4OC4xMzhINzAyLjQxN1YyNTEuNjc5SDYyNy45NTZWMTg4LjEzOEg1MjYuNjg4TDQ4NS45ODMgMTI2LjA4OEw1NjguODgzIDBaTTYyNy45NTYgNDUuMTczMVYxMTMuMTgxSDU4My4yNzlMNjI3Ljk1NiA0NS4xNzMxWiIgZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGZpbGw9IndoaXRlIi8+IDwvc3ZnPg==") no-repeat;mask:url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9Ijc2MCIgaGVpZ2h0PSIyNTEuNjc5IiB2aWV3Qm94PSIwIDAgNzYwIDI1MS42NzkiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+IDxwYXRoIGQ9Ik01OC4wNzk3IDBIMTkxLjYxM0wyNzQuNTEzIDEyNi4wODhMMjMzLjgwOCAxODguMTM4SDEzMi41NDFWMjUxLjY3OUg1OC4wNzk3VjE4OC4xMzhIMFYxMTMuMTgxSDU4LjA3OTdWMFpNMTMyLjU0MSA0NS4xNzMxTDE3Ny4yMTcgMTEzLjE4MUgxMzIuNTQxVjQ1LjE3MzFaTTI1Mi42NzEgMEgzNDEuNTI4TDM4MC4yNDggNTguNTc2MUw0MTguNDcyIDBINTA3LjMyOUw0MjQuOTI1IDEyNi4wODhMNTA3LjMyOSAyNTEuNjc5SDQxOC40NzJMMzgwLjI0OCAxOTMuNTk5TDM0MS41MjggMjUxLjY3OUgyNTIuNjcxTDMzNS41NzIgMTI2LjA4OEwyNTIuNjcxIDBaTTU2OC44ODMgMEg3MDIuNDE3VjExMy4xODFINzYwVjE4OC4xMzhINzAyLjQxN1YyNTEuNjc5SDYyNy45NTZWMTg4LjEzOEg1MjYuNjg4TDQ4NS45ODMgMTI2LjA4OEw1NjguODgzIDBaTTYyNy45NTYgNDUuMTczMVYxMTMuMTgxSDU4My4yNzlMNjI3Ljk1NiA0NS4xNzMxWiIgZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGZpbGw9IndoaXRlIi8+IDwvc3ZnPg==") no-repeat;-webkit-mask-size:760px 251.68px;mask-size:760px 251.68px;will-change:mask-size,mask-position}
+.intro-photo img{width:100%;height:100%;object-fit:cover;transform-origin:50% 46%;will-change:transform}
+.intro-cap{position:absolute;left:0;right:0;top:70%;text-align:center;font-size:26px;color:#d8d5e6;white-space:nowrap}
+.intro-cap b{font-weight:700;color:#fff}
+.intro-hint{position:absolute;left:0;right:0;top:calc(100% - 60px);margin:auto;width:max-content;font-weight:700;font-size:14px;line-height:1.5;color:#cfcbe0}
+.intro-hint span{display:inline-block;animation:hint 1.8s var(--ease-io) infinite}
+@keyframes hint{0%,100%{transform:translateY(-2px);opacity:.6}50%{transform:translateY(4px);opacity:1}}
+/* intro's own entrance on load */
+.intro-photo{opacity:0;transform:scale(.94);transition:opacity 1.4s var(--ease),transform 1.8s var(--ease)}
+.intro-cap,.intro-hint{opacity:0;translate:0 16px;transition:opacity 1s var(--ease),translate 1.2s var(--ease)}
+.is-loaded .intro-photo{opacity:1;transform:none}
+.is-loaded .intro-cap{opacity:var(--cap,1);translate:0 0;transition-delay:.6s}
+.is-loaded .intro-hint{opacity:var(--cap,1);translate:0 0;transition-delay:1.1s}
+.is-scrubbing .intro-cap,.is-scrubbing .intro-hint{transition:none}
+body.intro-on .sticky{opacity:0;pointer-events:none}
+.sticky{transition:opacity .8s var(--ease)}
+body.at-contact .sticky{opacity:0;pointer-events:none} /* the contact section has its own numbers */
+
+/* ---- Hero entrance (after the window opens) ---- */
+.px{position:absolute;inset:0;pointer-events:none}
+.px > *{pointer-events:auto}
+.hero [data-in]{opacity:0;transform:translateY(22px);transition:opacity 1s var(--ease) var(--d,0s),transform 1.2s var(--ease) var(--d,0s)}
+.hero .logo[data-in],.hero .acts[data-in]{transform:translateY(-14px)}
+.hero .mark{opacity:0;transform:scale(1.07);filter:blur(8px);transition:opacity 1.2s var(--ease) .05s,transform 1.6s var(--ease) .05s,filter 1.2s var(--ease) .05s}
+.hero .mark-outline{opacity:0;transform:translate(-18px,18px);transition:opacity 1s var(--ease) .35s,transform 1.4s var(--ease) .35s}
+.hero .scribble{clip-path:inset(0 100% 0 0);transition:clip-path .9s var(--ease) 1.1s}
+.hero .dust{opacity:0;transition:opacity 1.2s var(--ease) var(--dd,.6s)}
+.hero h1 .w{display:inline-block;overflow:hidden;padding:.06em .04em .22em;margin:-.06em -.04em -.22em}
+.hero h1 .wi{display:inline-block;transform:translateY(110%);transition:transform 1.1s var(--ease) var(--d,.3s)}
+.hero h1 .dot{transform:scale(0);transition:transform .8s cubic-bezier(.34,1.8,.5,1) .95s}
+.hero.is-in [data-in],.hero.is-in .mark,.hero.is-in .mark-outline{opacity:1;transform:none;filter:none}
+.hero.is-in .scribble{clip-path:inset(0 0 0 0)}
+.hero.is-in .dust{opacity:1}
+.hero.is-in h1 .wi{transform:none}
+.hero.is-in h1 .dot{transform:none}
+.dust{animation:float var(--fd,7s) ease-in-out var(--fdl,0s) infinite alternate}
+@keyframes float{from{translate:0 0}to{translate:var(--fx,6px) var(--fy,-14px)}}
+
+/* ---- Scroll reveals ---- */
+[data-r]{opacity:0;transition:opacity 1s var(--ease) var(--d,0s),transform 1.2s var(--ease) var(--d,0s),clip-path 1.3s var(--ease) var(--d,0s),filter 1s var(--ease) var(--d,0s)}
+[data-r="up"]{transform:translateY(44px)}
+[data-r="mask"]{opacity:1;clip-path:inset(0 0 100% 0);transform:translateY(30%)}
+[data-r="scale"]{transform:scale(.94) translateY(30px)}
+[data-r="left"]{transform:translateX(-60px)}
+[data-r="right"]{transform:translateX(60px)}
+[data-r="bar"]{opacity:1;transform:scaleX(0);transform-origin:100% 50%;transition-duration:.01s,1.1s}
+[data-r="draw"]{opacity:1;clip-path:inset(0 0 0 100%);transition-duration:.01s,.01s,2.2s}
+[data-r="pop"]{transform:scale(.4);transition-timing-function:var(--ease),cubic-bezier(.34,1.7,.5,1)}
+[data-r="photo"]{opacity:1;clip-path:inset(50% 50% 50% 50%);transform:scale(1.12);transition-duration:.01s,1.6s,1.4s}
+[data-r].is-in{opacity:1;transform:none;filter:none}
+[data-r="mask"].is-in{clip-path:inset(-30% -8% -30% -8%)}
+[data-r="draw"].is-in,[data-r="photo"].is-in{clip-path:inset(0 0 0 0)}
+[data-r].is-done{clip-path:none!important}
+
+/* ---- Hover & micro-interactions ---- */
+.btn{transition:transform .35s var(--ease),box-shadow .35s var(--ease),background-color .25s}
+.btn:hover{transform:translateY(-3px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-pink{position:relative;overflow:hidden;box-shadow:0 0 0 rgba(219,76,153,0)}
+.btn-pink:hover{box-shadow:0 14px 34px rgba(219,76,153,.42)}
+.btn-pink::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(120%);transition:transform .9s var(--ease)}
+.btn-pink:hover::after{transform:translateX(-120%)}
+.btn .arr,.btn-pink > span:last-child{display:inline-block;transition:transform .35s var(--ease)}
+.btn-pink:hover > span:last-child{transform:translateX(-6px)}
+.btn-ghost:hover{background:rgba(255,255,255,.07)}
+.login{transition:background-color .25s}
+.login:hover{background:#3a2470}
+.tabs button,.filters button,.form .pills span{transition:background-color .3s,color .3s,border-color .3s,transform .3s var(--ease)}
+.tabs button:hover{color:#fff}
+.filters button:hover{transform:translateY(-2px)}
+.ccard{transition:opacity 1s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s),box-shadow .6s var(--ease)}
+.ccard:hover{transform:translateY(-8px);box-shadow:0 34px 70px rgba(51,26,102,.16)}
+.ccard .num{transition:-webkit-text-stroke-color .5s}
+.ccard:hover .num{-webkit-text-stroke-color:rgba(219,76,153,.45)}
+.step .n{transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.step{transition:opacity 1s var(--ease) var(--d,0s),transform 1.2s var(--ease) var(--d,0s)}
+.step:hover .n{transform:translateY(-4px) scale(1.06);box-shadow:0 14px 30px rgba(51,26,102,.18)}
+.step.last .n{position:relative}
+.step.last .n::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(219,76,153,.5);animation:ring 2.6s var(--ease) infinite}
+@keyframes ring{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.camp{transition:opacity .6s var(--ease) var(--d,0s),filter .4s,transform .9s var(--ease) var(--d,0s),box-shadow .6s var(--ease)}
+.camp:hover{transform:translateY(-10px);box-shadow:0 40px 70px rgba(51,26,102,.2)}
+.panel .xphoto img{transition:transform 1.2s var(--ease)}
+.panel:hover .xphoto img{transform:scale(1.04)}
+.pane.swap .txt > *{animation:swap .7s var(--ease) both;animation-delay:calc(var(--i) * 60ms)}
+@keyframes swap{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.founder .ring{position:relative;overflow:hidden;transition:transform .6s var(--ease)}
+.founder .ring::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,var(--blue),var(--purple),var(--pink),var(--purple),var(--blue));animation:spin 6s linear infinite;opacity:0;transition:opacity .5s}
+.founder .ring img{position:relative;transition:transform .8s var(--ease)}
+.founder:hover .ring{transform:translateY(-6px)}
+.founder:hover .ring::before{opacity:1}
+.founder:hover .ring img{transform:scale(1.05)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.about .grad{background-size:200% 100%;animation:sheen 6s ease-in-out infinite alternate}
+@keyframes sheen{from{background-position:0% 0}to{background-position:100% 0}}
+.contact .people a b,.contact .mail{transition:opacity .25s}
+.contact .people a:hover b,.contact .mail:hover{opacity:.8}
+.form input[type=text],.form input[type=tel]{transition:background-color .3s,box-shadow .3s}
+.form input:focus{background:#34205f}
+.form .pills label:hover span{border-color:rgba(255,255,255,.5)}
+.sticky a{transition:transform .35s var(--ease)}
+.sticky a:hover{transform:scale(1.08)}
+.sticky .tel{position:relative}
+.sticky .tel::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:2px solid var(--pink);animation:ring 2.4s var(--ease) 1s infinite}
+.footer nav a{transition:color .2s}
+.footer nav a:hover{color:#fff}
+.marquee .track{animation:none}
+
+@media (prefers-reduced-motion:reduce){
+  .intro{display:none}
+  .intro-track{height:auto}
+  .intro-track .hero{position:relative}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  [data-r],[data-in],.hero .mark,.hero .mark-outline,.hero .dust{opacity:1!important;transform:none!important;translate:none!important;clip-path:none!important;filter:none!important}
+  .hero h1 .wi,.hero h1 .dot{transform:none!important}
+  .hero .scribble{clip-path:none!important}
+  .mission__band{clip-path:none!important}.mission__band img,.ln > span,.headline .mdot{transform:none!important}
+  .mission__sub,.scroll-badge{opacity:1!important;transform:none!important}
+}
+
+/* =====================================================================
+   MOBILE (≤900px): own layout instead of scaling the 1440 design down
+   ===================================================================== */
+@media (max-width:900px){
+  :root{--intro:1100px;--gut:20px}
+  .wrap{width:100%;max-width:680px;padding-inline:var(--gut)!important}
+
+  /* section titles: sized to the screen, bar sits under the bold line */
+  .ttl .l1{font-size:var(--t)!important}
+  .ttl .hl{width:auto!important;height:auto!important;font-size:var(--t);display:inline-block}
+  .ttl .hl span{position:relative;right:auto;display:block;font-size:1em!important}
+  .ttl .hl i{top:.66em!important;height:.17em!important}
+  .commit,.model,.types,.camps{--t:min(34px,7.9vw)}
+
+  /* header actions */
+  .hero .acts{left:16px;top:22px;gap:16px}
+  .menu-btn__label{display:none}
+  .menu__close{top:24px;left:16px}
+
+  /* mission band */
+  .mission .wrap{height:auto;min-height:100svh;max-width:none;display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--gut) 64px!important}
+  .mission__band{left:-10%;width:130%;height:100%}
+  .mission__band img{object-position:60% center}
+  .mission__vignette{inset:0;background:linear-gradient(to top,#0e0e1a 6%,rgba(14,14,26,.72) 45%,rgba(14,14,26,.25) 100%)}
+  .mission__content{position:static;width:100%}
+  .headline__kicker{font-size:clamp(18px,4.6vw,26px)}
+  .headline__big{font-size:clamp(62px,18.5vw,150px)}
+  .headline .mdot{width:.16em;height:.16em}
+  .headline__big--outline > span{-webkit-text-stroke-width:1.5px}
+  .mission__sub{width:auto;max-width:560px;margin-top:20px;font-size:clamp(17px,4.4vw,21px)}
+  .scroll-badge{display:none}
+
+  /* statement */
+  .statement .wrap{height:auto;padding-block:80px}
+  .statement__big{font-size:clamp(40px,10vw,80px);line-height:1.08}
+  .statement__big > span{white-space:normal;display:inline}
+  .statement__big .mdot{width:.2em;height:.2em;margin-inline-start:.1em;margin-bottom:0}
+  .statement__p{width:auto;margin-top:24px;font-size:18px}
+
+  .sticky{left:14px;bottom:calc(16px + env(safe-area-inset-bottom));gap:10px}
+  .sticky a{width:46px;height:46px}
+  .sticky .tel img{width:22px;height:22px}.sticky .wa img{width:25px;height:25px}
+
+  /* hero */
+  .intro-track{height:calc(100svh + var(--intro))}
+  .hero .wrap{height:100svh;min-height:600px;max-width:none;padding:0}
+  .hero .logo{right:18px;top:18px;width:92px;height:44px}
+  .hero .login{left:16px;top:22px;padding:7px 13px;font-size:13px}
+  .hero .mark{left:6vw;top:17svh;width:88vw;height:auto}
+  .hero .mark-outline{left:7.2vw;top:calc(17svh + 1.2vw);width:88vw;height:auto}
+  .hero .scribble{left:7.1vw;top:calc(17svh - 6vw);width:10vw;height:auto}
+  .px-copy{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:18px;padding:0 var(--gut) calc(96px + env(safe-area-inset-bottom))}
+  .hero h1{position:static;flex-wrap:wrap;justify-content:center;gap:10px;font-size:min(50px,12.4vw)}
+  .hero h1 .dot{width:11px;height:11px}
+  .hero .lead{position:static;width:auto;max-width:360px;font-size:17px}
+  .hero .ctas{position:static;flex-direction:column-reverse;align-items:stretch;width:100%;max-width:360px;gap:10px}
+  .btn{justify-content:center;padding:15px 22px;font-size:16px}
+  .intro-cap{font-size:21px}
+
+  /* marquee */
+  .marquee{height:52px}
+  .marquee .w{font-size:30px}
+
+  /* commitments: stacked cards */
+  .commit .wrap,.model .wrap,.types .wrap,.about .wrap{height:auto;padding-block:72px;gap:32px}
+  .commit .head{flex-direction:column;align-items:flex-start;gap:16px}
+  .commit .head p{width:auto;font-size:17px}
+  .commit .cards{flex-direction:column;gap:16px;width:100%}
+  .ccard{width:100%;height:auto;min-height:250px;padding:150px 24px 28px}
+  .ccard .num{font-size:240px;top:14px;left:auto;right:16px;--sc:rgba(22,19,42,.16)}
+  .ccard .v,.ccard.first .v{position:relative;right:auto;top:auto;gap:10px}
+  .ccard h3{font-size:48px}
+  .ccard p{width:auto;max-width:300px;font-size:17px}
+
+  /* model: vertical timeline */
+  .steps{width:100%;height:auto;display:flex;flex-direction:column;gap:28px}
+  .steps::before{content:"";position:absolute;right:27px;top:30px;bottom:30px;width:2px;background:linear-gradient(var(--blue),var(--purple),var(--pink));opacity:.35}
+  .steps .line{display:none}
+  .step{position:relative;right:auto!important;width:100%;display:grid;grid-template-columns:56px 1fr;column-gap:16px;row-gap:2px;align-items:start}
+  .step .n{grid-row:span 2;width:56px;height:56px;font-size:19px}
+  .step h3{width:auto;font-size:21px;padding-top:4px}
+  .step p{width:auto;font-size:16px}
+
+  /* campaign types: tabs full width, panel stacks photo over text */
+  .types .head{flex-direction:column;align-items:flex-start;gap:24px}
+  .tabs{width:100%}
+  .tabs button{flex:1;padding:11px 6px;font-size:15px}
+  .panel{width:100%;height:auto;display:grid;border-radius:24px}
+  .pane{position:relative;inset:auto;grid-area:1/1}
+  .panel .xphoto{position:relative;inset:auto;width:min(74%,300px);aspect-ratio:380/376;margin:28px auto 0}
+  .panel .txt{position:relative;right:auto;top:auto;padding:22px 22px 30px;gap:14px}
+  .panel .k,.panel h3{font-size:min(34px,8.4vw)}
+  .panel .k{line-height:1.2}
+  .panel li{white-space:normal;align-items:flex-start;font-size:16px}
+  .panel li img{margin-top:8px}
+  .panel .body{font-size:17px}
+  .panel .cta{font-size:16px}
+  .panel .ghost{font-size:170px;top:auto;bottom:-34px;left:-18px}
+
+  /* our campaigns: same tilted band and cards as desktop, scaled to the screen; it travels along its slope as you scroll */
+  .camps .wrap{height:auto;padding-block:72px 0}
+  .camps .head{position:static;width:auto;flex-direction:column;align-items:flex-start;gap:22px}
+  .camps .ttl .sub{white-space:normal;font-size:16px;margin-top:10px}
+  .filters{--edge:max(var(--gut),calc(50vw - 340px + var(--gut)));width:100vw;margin-inline:calc(50% - 50vw);padding:4px var(--edge);overflow-x:auto;scrollbar-width:none}
+  .filters::after{content:"";flex:0 0 1px}
+  .filters::-webkit-scrollbar{display:none}
+  .band{--s:.74;position:relative;left:0;top:0;height:400px;margin-top:34px;margin-left:0;margin-right:calc(100% - 2400px); /* band is ltr inside an rtl page: pin its left edge to the content edge */transform-origin:0 0;transform:rotate(5deg) scale(var(--s))}
+  .band .bg{right:auto;left:-120px;top:300px}
+
+  /* about */
+  .about .wrap{height:auto;padding-block:80px 72px;display:flex}
+  .about__text{position:static;width:auto;gap:16px}
+  .about .eyebrow{font-size:16px}
+  .about .q{font-size:min(40px,10.4vw);white-space:normal}
+  .about__p{width:auto;font-size:17px}
+  .names{display:none}
+  .about .wrap{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:40px 20px}
+  .about__text{flex:0 0 100%}
+  .founder{position:static}
+  .founder--1,.founder--2{gap:12px}
+  .founder--1 .pic{width:42vw;max-width:220px;height:auto;aspect-ratio:260/360}
+  .founder--2 .pic{width:42vw;max-width:220px;height:auto;aspect-ratio:260/360;border-radius:200px}
+  .founder strong{font-size:17px}
+  .founder figcaption span{font-size:12px}
+
+  /* contact */
+  .contact .wrap{height:auto;padding-block:72px 56px;display:flex;flex-direction:column;gap:36px}
+  .contact .xbg{width:620px;height:auto;top:-40px;left:-280px}
+  .contact .info{position:relative;left:auto;top:auto;gap:18px}
+  .contact h2{font-size:min(48px,11.6vw)}
+  .contact h2 .mdot{width:.2em;height:.2em}
+  .contact .xbg{width:620px;height:auto;top:-40px;left:-280px}
+  .contact .people{gap:24px;flex-wrap:wrap}
+  .contact .people b{font-size:22px}
+  .contact .info{right:auto}
+  .contact .people small{font-size:14px}
+  .contact .mail{font-size:17px}
+  .form{position:relative;left:auto;top:auto;width:100%;padding:24px;border-radius:22px}
+  .form h3{font-size:20px;white-space:normal}
+  .form .pills{flex-wrap:wrap}
+
+  /* footer: leave room for the sticky buttons */
+  .footer .wrap{height:auto;flex-direction:column;gap:16px;padding-block:32px calc(90px + env(safe-area-inset-bottom));text-align:center}
+  .footer .r{flex-direction:column;align-items:center;gap:10px}
+  .footer .r p{font-size:16px}
+  .footer nav{flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:13px}
+}
+
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
 </head>
 <body>
 
-<a class="skip" href="#main">דלגו לתוכן</a>
 
-<!-- ============ INTRO · שטח · מחיר · מיצוי (Figma: B · פתיח · שטח מחיר מיצוי 0–3) ============ -->
-<div class="intro" id="intro" aria-hidden="true">
-  <div class="intro__word" data-step="0">
-    <span class="intro__big" style="--img:url(assets/intro-shetach.jpg)">שטח</span>
-    <span class="intro__sub">מכירים את הקהילה מבפנים</span>
-  </div>
-  <div class="intro__word" data-step="1">
-    <span class="intro__big" style="--img:url(assets/model-talk.png)">מחיר</span>
-    <span class="intro__sub">בלי רווח מהספקים</span>
-  </div>
-  <div class="intro__word" data-step="2">
-    <span class="intro__big" style="--img:url(assets/intro-mitzui.jpg)">מיצוי</span>
-    <span class="intro__sub">עד שהכסף נגבה בפועל</span>
-  </div>
-  <p class="intro__count" dir="ltr"><span class="intro__n">01</span> / 03</p>
-  <button class="intro__skip" type="button">דלגו ←</button>
-</div>
-
-<!-- ============ MENU OVERLAY ============ -->
-<div class="nav" id="nav" aria-hidden="true">
-  <button class="nav__close" type="button" data-close aria-label="סגירת התפריט"><span>סגירה</span><span class="nav__x" aria-hidden="true"></span></button>
-  <nav class="nav__inner" aria-label="ניווט ראשי">
+<!-- Menu overlay -->
+<div class="menu" id="menu" aria-hidden="true">
+  <button class="menu__close" type="button" data-close aria-label="סגירת התפריט"><span>סגירה</span><span class="menu__x" aria-hidden="true"></span></button>
+  <nav class="menu__inner" aria-label="ניווט ראשי">
     <a href="#commit" data-close>מה אנחנו מתחייבים</a>
     <a href="#model" data-close>המודל שלנו</a>
     <a href="#types" data-close>סוגי קמפיינים</a>
@@ -47,247 +592,511 @@
   </nav>
 </div>
 
-<!-- ============ HERO ============ -->
+<!-- Sticky contact buttons -->
+<div class="sticky">
+  <a class="tel" href="tel:+972506883099" aria-label="התקשרו אלינו"><img src="assets/icon-phone.svg" width="26" height="26" alt=""></a>
+  <a class="wa" href="https://wa.me/972506883099" target="_blank" rel="noopener" aria-label="וואטסאפ"><img src="assets/icon-whatsapp.svg" width="30" height="30" alt=""></a>
+</div>
+
+<main>
+<!-- 1 · Hero, with the "logo as a window" intro (Figma: B · פתיח · הלוגו כחלון 0–4).
+     The track gives the intro its scroll distance; the hero stays pinned while the window opens. -->
+<div class="intro-track">
 <header class="hero" id="top">
-  <div class="hero__band" aria-hidden="true"><img src="assets/hero-band.png" alt="" width="1240" height="960"></div>
-  <div class="hero__vignette" aria-hidden="true"></div>
+  <div class="wrap">
+    <img class="logo" src="assets/logo.png" alt="4X4 · חזק בשטח בשבילך" data-in style="--d:.1s">
+    <div class="acts" data-in style="--d:.15s">
+      <a class="login" href="#">כניסה ללקוחות <i aria-hidden="true"></i></a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><span class="burger" aria-hidden="true"><i></i><i></i></span><span class="menu-btn__label">תפריט</span></button>
+    </div>
 
-  <div class="topbar">
-    <a class="topbar__logo" href="#top" aria-label="4X4 · לעמוד הבית"><img src="assets/logo.png" alt="4X4 · חזק בשטח בשבילך" width="148" height="70"></a>
-    <div class="topbar__actions">
-      <a class="login" href="#">כניסה ללקוחות <span class="login__dot" aria-hidden="true"></span></a>
-      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">
-        <span class="menu-btn__label">תפריט</span>
-        <span class="burger" aria-hidden="true"><i></i><i></i></span>
-      </button>
+    <div class="px" data-speed=".28"><img class="mark-outline" src="assets/hero-mark-outline.svg" alt=""></div>
+    <div class="px" data-speed=".22"><img class="mark" src="assets/hero-4x4.png" width="1000" height="331" alt=""></div>
+    <img class="scribble" src="assets/hero-scribble.svg" alt="">
+    <div class="dusts px" data-speed=".4" aria-hidden="true"></div>
+
+    <div class="px px-copy" data-speed=".1">
+      <h1><span class="w"><span class="wi">חזק</span></span><span class="w"><span class="wi outline">בשטח</span></span><span class="w"><span class="wi">בשבילך</span></span><img class="dot" src="assets/hero-dot.svg" alt=""></h1>
+      <p class="lead" data-in style="--d:.75s">אנחנו יורדים לשטח, מניעים את הקהילה ומביאים כסף שנגבה בפועל. בעלות שקופה ונמוכה, בלי רווח מהספקים.</p>
+      <div class="ctas" data-in style="--d:.9s">
+        <a class="btn btn-ghost" href="#model">איך זה עובד?</a>
+        <a class="btn btn-pink" href="#contact"><span>בואו נדבר על הקמפיין שלכם</span><span class="arr" aria-hidden="true">←</span></a>
+      </div>
     </div>
   </div>
 
-  <div class="hero__content">
-    <h1 class="headline">
-      <span class="headline__kicker ln"><span>יש לנו משימה אחת:</span></span>
-      <span class="headline__big ln"><span>להזיז</span></span>
-      <span class="headline__big headline__big--outline ln"><span>את השטח</span></span>
-      <span class="headline__big ln"><span>שלכם<i class="dot dot--hero" aria-hidden="true"></i></span></span>
-    </h1>
-    <p class="hero__sub fade-up" style="--d:.95s">קמפיינים ממוקדים לבתי כנסת, קופות צדקה ומוסדות.<br>שטח, מחיר, מיצוי. בלי סיסמאות.</p>
-    <div class="hero__ctas fade-up" style="--d:1.1s">
-      <a class="ulink" href="#campaigns">לקמפיינים שלנו</a>
-      <a class="btn" href="#contact"><span>בואו נדבר על הקמפיין שלכם</span><span class="arr" aria-hidden="true">←</span></a>
-    </div>
+  <!-- Intro overlay -->
+  <div class="intro" aria-hidden="true">
+    <div class="intro-photo"><img src="assets/intro-hall.jpg" alt=""></div>
+    <p class="intro-cap"><b>קהילה שלמה</b>. קמפיין אחד.</p>
+    <button class="intro-hint" type="button" tabindex="-1">גללו למטה <span>↓</span></button>
   </div>
-
-  <a class="scroll-badge" href="#commit" aria-label="גללו למטה">
-    <svg viewBox="0 0 130 130" aria-hidden="true">
-      <defs><path id="circ" d="M65,65 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs>
-      <text><textPath href="#circ" textLength="320">גללו למטה · גללו למטה ·</textPath></text>
-    </svg>
-    <span class="scroll-badge__arrow" aria-hidden="true">↓</span>
-  </a>
 </header>
+</div>
 
-<main id="main">
+<!-- 2 · Marquee -->
+<div class="marquee" aria-hidden="true"><div class="mq-in"><div class="track"></div><div class="track"></div></div></div>
 
-<!-- ============ STATEMENT ============ -->
-<section class="statement">
+<!-- 2b · Mission (option 2's hero band) -->
+<section class="mission" id="mission">
+  <div class="wrap">
+    <div class="mission__band" aria-hidden="true"><img src="assets/hero-band.png" alt="" width="1240" height="960"></div>
+    <div class="mission__vignette" aria-hidden="true"></div>
+    <div class="mission__content">
+      <h2 class="headline">
+        <span class="headline__kicker ln"><span>יש לנו משימה אחת:</span></span>
+        <span class="headline__big ln"><span>להזיז</span></span>
+        <span class="headline__big headline__big--outline ln"><span>את השטח</span></span>
+        <span class="headline__big ln"><span>שלכם<i class="mdot" aria-hidden="true"></i></span></span>
+      </h2>
+      <p class="mission__sub">קמפיינים ממוקדים לבתי כנסת, קופות צדקה ומוסדות.<br>שטח, מחיר, מיצוי. בלי סיסמאות.</p>
+    </div>
+    <a class="scroll-badge" href="#statement" aria-label="גללו למטה">
+      <svg viewBox="0 0 130 130" aria-hidden="true">
+        <defs><path id="circ" d="M65,65 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs>
+        <text><textPath href="#circ" textLength="320">גללו למטה · גללו למטה ·</textPath></text>
+      </svg>
+      <span class="scroll-badge__arrow" aria-hidden="true">↓</span>
+    </a>
+  </div>
+</section>
+
+<!-- 2c · Statement -->
+<section class="statement" id="statement">
   <div class="wrap">
     <h2 class="statement__big">
-      <span class="outline outline--dark reveal">התחייבות על הנייר</span>
-      <span class="reveal" style="--d:.12s">זה עוד לא כסף<i class="dot dot--md" aria-hidden="true"></i></span>
+      <span class="outline">התחייבות על הנייר</span>
+      <span>זה עוד לא כסף<i class="mdot" aria-hidden="true"></i></span>
     </h2>
-    <p class="statement__p reveal" style="--d:.24s">הליווי שלנו הוא לא עד שהערב נגמר, אנחנו סופרים אתכם את הכסף שנכנס לקופה, כל קמפיין שלנו נמדד לפי הגבייה בפועל.</p>
+    <p class="statement__p">הליווי שלנו הוא לא עד שהערב נגמר, אנחנו סופרים אתכם את הכסף שנכנס לקופה, כל קמפיין שלנו נמדד לפי הגבייה בפועל.</p>
   </div>
 </section>
 
-<!-- ============ THREE THINGS ============ -->
+<!-- 3 · Three commitments -->
 <section class="commit" id="commit">
   <div class="wrap">
-    <h2 class="h2 h2--dark">
-      <span class="h2__light reveal">שלושה דברים</span>
-      <span class="hl reveal" style="--d:.1s"><span>שאנחנו מתחייבים אליהם</span></span>
-    </h2>
-    <div class="rows">
-      <article class="row reveal">
-        <div class="row__title"><span class="row__num" aria-hidden="true">1</span><h3>שטח</h3><span class="pill pill--yellow">הנעת שטח</span></div>
-        <p class="row__desc">אנחנו מכירים את הקהילה מבפנים. יורדים לשטח, נפגשים עם כל קבוצה בנפרד, צעירים, אברכים ומבוגרים, ומניעים את כולם לפעולה.</p>
+    <div class="head">
+      <h2 class="ttl"><span class="l1">שלושה דברים</span><span class="hl"><i></i><span>שאנחנו מתחייבים אליהם</span></span></h2>
+      <p>לא סיסמאות. ככה אנחנו עובדים בכל קמפיין, מהפגישה הראשונה ועד השקל האחרון שנגבה.</p>
+    </div>
+    <div class="cards">
+      <article class="ccard first">
+        <span class="num outline" aria-hidden="true">1</span>
+        <div class="v"><span class="pill" style="background:var(--yellow)">הנעת שטח</span><h3>שטח</h3><p>מכירים את הקהילה מבפנים. נפגשים עם כל קבוצה בנפרד ומניעים את כולם לפעולה.</p></div>
       </article>
-      <article class="row reveal">
-        <div class="row__title"><span class="row__num" aria-hidden="true">2</span><h3>מחיר</h3><span class="pill pill--pink">יותר כסף נשאר במוסד</span></div>
-        <p class="row__desc">אנחנו שומרים על עלות נמוכה בכל שלב בקמפיין, לא רק באירוע. בלי רווח על ספקים, עם אנשי מקצוע טובים במחירים מוזלים. בשורה התחתונה, יותר מכל שקל שנתרם נשאר אצלכם.</p>
+      <article class="ccard">
+        <span class="num outline" aria-hidden="true">2</span>
+        <div class="v"><span class="pill" style="background:var(--pink)">יותר כסף נשאר במוסד</span><h3>מחיר</h3><p>עלות נמוכה בכל שלב בקמפיין. בלי רווח על ספקים, ויותר מכל שקל שנתרם נשאר אצלכם.</p></div>
       </article>
-      <article class="row reveal">
-        <div class="row__title"><span class="row__num" aria-hidden="true">3</span><h3>מיצוי</h3><span class="pill pill--violet">כסף אמיתי</span></div>
-        <p class="row__desc">התחייבות על הנייר לא מספיקה לנו. אנחנו מלווים עד שהכסף נגבה בפועל, ברובו במזומן, ולא רק בהוראות קבע.</p>
+      <article class="ccard">
+        <span class="num outline" aria-hidden="true">3</span>
+        <div class="v"><span class="pill" style="background:var(--lilac)">כסף אמיתי</span><h3>מיצוי</h3><p>מלווים עד שהכסף נגבה בפועל, ברובו במזומן, ולא רק בהוראות קבע.</p></div>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ============ MODEL ============ -->
+<!-- 4 · Our model -->
 <section class="model" id="model">
-  <div class="wrap model__row">
-    <div class="model__steps">
-      <header class="model__head">
-        <p class="kicker reveal">המודל שלנו</p>
-        <h2 class="model__title reveal" style="--d:.08s">חמישה צעדים<i class="dot dot--sm" aria-hidden="true"></i></h2>
-        <p class="model__subtitle reveal" style="--d:.16s">ככה מזיזים קהילה שלמה</p>
-      </header>
-      <ol class="steps">
-        <li class="step reveal"><span class="step__n">01</span><div><h3>הבנת בסיס</h3><p>היכרות מעמיקה עם הקהילה, על מגזריה, קהילותיה ועדותיה.</p></div></li>
-        <li class="step reveal" style="--d:.06s"><span class="step__n">02</span><div><h3>ירידה לשטח</h3><p>תחקיר שטח יסודי מהבנת האתגרים, נקודות החוזק והחולשה.</p></div></li>
-        <li class="step reveal" style="--d:.12s"><span class="step__n">03</span><div><h3>פתרונות מותאמים</h3><p>אסטרטגיה מחוץ לקופסה, לפי אופי הארגון והקהל.</p></div></li>
-        <li class="step reveal" style="--d:.18s"><span class="step__n">04</span><div><h3>ליווי צמוד</h3><p>איתכם לאורך כל הדרך, מניעים את הקהילה לפעולה.</p></div></li>
-        <li class="step reveal" style="--d:.24s"><span class="step__n">05</span><div><h3>חתירה ליעדים</h3><p>יעדים ברורים וריאליים, ולוחות זמנים שעומדים בהם.</p></div></li>
+  <div class="wrap">
+    <h2 class="ttl"><span class="l1">ככה מזיזים</span><span class="hl"><i></i><span>קהילה שלמה</span></span></h2>
+    <div class="steps">
+      <img class="line" src="assets/steps-line.svg" alt="">
+      <ol style="display:contents">
+      <li class="step" style="right:0"><span class="n">01</span><h3>ירידה לשטח</h3><p>תחקיר יסודי כולל אתגרים, חוזקות ומכשולים.</p></li>
+      <li class="step" style="right:245px"><span class="n">02</span><h3>הבנת בסיס</h3><p>היכרות מעמיקה עם הקהילה, מגזריה ועדותיה.</p></li>
+      <li class="step" style="right:490px"><span class="n">03</span><h3>פתרונות מותאמים</h3><p>אסטרטגיה לפי אופי הארגון והקהל.</p></li>
+      <li class="step" style="right:735px"><span class="n">04</span><h3>ליווי צמוד</h3><p>איתכם לאורך כל הדרך, עד הגבייה.</p></li>
+      <li class="step last" style="right:980px"><span class="n">05</span><h3>חתירה ליעדים</h3><p>יעדים ברורים ולוחות זמנים שעומדים בהם.</p></li>
       </ol>
     </div>
-    <figure class="model__photo reveal-img">
-      <img src="assets/model-talk.png" alt="שיחה בשטח עם אנשי הקהילה" loading="lazy" width="500" height="640">
-    </figure>
   </div>
 </section>
 
-<!-- ============ CAMPAIGN TYPES ============ -->
+<!-- 5 · Campaign types -->
 <section class="types" id="types">
   <div class="wrap">
-    <div class="types__head">
-      <h2 class="h2">
-        <span class="h2__light reveal">איזה קמפיין</span>
-        <span class="hl reveal" style="--d:.1s"><span>אתם מתכננים?</span></span>
-      </h2>
-      <p class="types__lead reveal" style="--d:.2s">בחרו את סוג הקמפיין, ונראה לכם בדיוק איך אנחנו עובדים בו.</p>
+    <div class="head">
+      <h2 class="ttl"><span class="l1">איזה קמפיין</span><span class="hl"><i></i><span>אתם מתכננים?</span></span></h2>
+      <div class="tabs" role="tablist" aria-label="סוג קמפיין">
+        <button role="tab" aria-selected="true" aria-controls="panel-dinner" id="tab-dinner">דינר</button>
+        <button role="tab" aria-selected="false" aria-controls="panel-standing" id="tab-standing">הוראות קבע</button>
+        <button role="tab" aria-selected="false" aria-controls="panel-crowd" id="tab-crowd">גיוס המונים</button>
+      </div>
     </div>
-
-    <article class="tcard reveal">
-      <div class="tcard__img"><img src="assets/type-dinner.png" alt="" loading="lazy"></div>
-      <div class="tcard__txt">
-        <div class="tcard__top"><h3>דינר</h3><span class="pill pill--pink pill--dark">מיצוי</span></div>
-        <p>לבתי כנסת ומוסדות שבונים או מרחיבים. כסף מיידי ואמיתי, לא רק התחייבויות.</p>
-        <a class="plink" href="#contact" data-type="דינר"><span>דברו איתנו על דינר</span><span class="arr" aria-hidden="true">←</span></a>
-      </div>
-    </article>
-    <article class="tcard reveal">
-      <div class="tcard__img"><img src="assets/type-standing.png" alt="" loading="lazy"></div>
-      <div class="tcard__txt">
-        <div class="tcard__top"><h3>הוראות קבע</h3><span class="pill pill--yellow pill--dark">שטח + אסטרטגיה</span></div>
-        <p>לקופות צדקה וקהילות. החתמה המונית בשיטה שפיצחנו, ובדרך כלל ליעד תוך כשלושה חודשים.</p>
-        <a class="plink" href="#contact" data-type="הוראות קבע"><span>דברו איתנו על הוראות קבע</span><span class="arr" aria-hidden="true">←</span></a>
-      </div>
-    </article>
-    <article class="tcard reveal">
-      <div class="tcard__img"><img src="assets/type-crowd.png" alt="" loading="lazy"></div>
-      <div class="tcard__txt">
-        <div class="tcard__top"><h3>גיוס המונים</h3><span class="pill pill--violet pill--dark">הנעת שטח</span></div>
-        <p>למוסדות שמגייסים מקהל רחב. מפעילים את כל הקהילה, לא רק את התורמים הגדולים.</p>
-        <a class="plink" href="#contact" data-type="גיוס המונים"><span>דברו איתנו על גיוס המונים</span><span class="arr" aria-hidden="true">←</span></a>
-      </div>
-    </article>
-  </div>
-</section>
-
-<!-- ============ OUR CAMPAIGNS · TILTED BAND ============ -->
-<section class="campaigns" id="campaigns">
-  <div class="wrap campaigns__head">
-    <h2 class="h2"><span class="hl reveal"><span>הקמפיינים שלנו</span></span></h2>
-    <div class="filters reveal" style="--d:.1s" role="group" aria-label="סינון קמפיינים">
-      <button class="filter is-active" data-filter="all" aria-pressed="true">הכל</button>
-      <button class="filter" data-filter="dinner" aria-pressed="false">דינר</button>
-      <button class="filter" data-filter="standing" aria-pressed="false">הוראות קבע</button>
-      <button class="filter" data-filter="crowd" aria-pressed="false">גיוס המונים</button>
-    </div>
-  </div>
-
-  <div class="tilt" aria-label="רשימת קמפיינים">
-    <div class="tilt__rot">
-      <div class="tilt__words" aria-hidden="true">
-        <div class="tilt__words-track">
-          <span>דינר  /  הוראות קבע  /  גיוס המונים  /  דינר  /  הוראות קבע  /  גיוס המונים  /&nbsp;</span>
-          <span>דינר  /  הוראות קבע  /  גיוס המונים  /  דינר  /  הוראות קבע  /  גיוס המונים  /&nbsp;</span>
+    <!-- דינר is designed in option B; הוראות קבע / גיוס המונים copy + photos come from the same types in options A/C/D -->
+    <div class="panel">
+      <div class="pane is-active" role="tabpanel" id="panel-dinner" aria-labelledby="tab-dinner">
+        <div class="xphoto"><img src="assets/x-photo-dinner.png" alt="אולם דינר מלא"></div>
+        <div class="txt">
+          <span class="pill">לבתי כנסת ומוסדות שבונים</span>
+          <p class="k">מיצוי:</p>
+          <h3>כסף אמיתי,<br>לא רק התחייבויות</h3>
+          <ul>
+            <li><img src="assets/bullet-pink.svg" alt="">תוכנית עבודה ולוח מועדים מול ההנהלה</li>
+            <li><img src="assets/bullet-pink.svg" alt="">ספקים במחיר מוזל, תשלום ישיר אליהם</li>
+            <li><img src="assets/bullet-pink.svg" alt="">ליווי עד הגבייה בפועל</li>
+          </ul>
         </div>
+        <span class="ghost outline" aria-hidden="true">דינר</span>
       </div>
-      <div class="tilt__cards">
-        <div class="tilt__track" id="tiltTrack"><!-- cards injected by JS --></div>
+      <div class="pane" role="tabpanel" id="panel-standing" aria-labelledby="tab-standing">
+        <div class="xphoto x-mask"><img src="assets/type-standing.jpg" alt="ערב החתמה לקופת צדקה"></div>
+        <div class="txt">
+          <span class="pill">לקופות צדקה וקהילות</span>
+          <p class="k">שטח + אסטרטגיה:</p>
+          <h3>החתמה המונית,<br>בשיטה שפיצחנו</h3>
+          <p class="body">בדרך כלל מגיעים ליעד תוך כשלושה חודשים.</p>
+          <a class="cta" href="#contact">דברו איתנו על הוראות קבע <span aria-hidden="true">←</span></a>
+        </div>
+        <span class="ghost outline" aria-hidden="true">קבע</span>
+      </div>
+      <div class="pane" role="tabpanel" id="panel-crowd" aria-labelledby="tab-crowd">
+        <div class="xphoto x-mask"><img src="assets/type-crowd.jpg" alt="כנס קהילה"></div>
+        <div class="txt">
+          <span class="pill">למוסדות שמגייסים מקהל רחב</span>
+          <p class="k">הנעת שטח:</p>
+          <h3>מפעילים את<br>כל הקהילה</h3>
+          <p class="body">לא רק את התורמים הגדולים.</p>
+          <a class="cta" href="#contact">דברו איתנו על גיוס המונים <span aria-hidden="true">←</span></a>
+        </div>
+        <span class="ghost outline" aria-hidden="true">גיוס</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ ABOUT ============ -->
+<!-- 6 · Our campaigns -->
+<section class="camps" id="campaigns">
+  <div class="wrap">
+    <div class="head">
+      <div class="ttl"><h2 class="hl"><i></i><span>הקמפיינים שלנו</span></h2><p class="sub">מתעדכן אוטומטית. בלי סכומים ובלי שמות תורמים.</p></div>
+      <div class="filters" aria-label="סינון קמפיינים">
+        <button aria-pressed="true" data-filter="all">הכל</button>
+        <button aria-pressed="false" data-filter="dinner">דינר</button>
+        <button aria-pressed="false" data-filter="standing">הוראות קבע</button>
+        <button aria-pressed="false" data-filter="crowd">גיוס המונים</button>
+      </div>
+    </div>
+    <div class="band" aria-live="polite">
+      <p class="bg outline" aria-hidden="true">דינר  /  הוראות קבע  /  גיוס המונים  /  דינר  /  הוראות קבע  /  גיוס המונים  /  דינר</p>
+      <!-- cards rendered from CAMPAIGNS below -->
+    </div>
+  </div>
+</section>
+
+<!-- 7 · About -->
 <section class="about" id="about">
-  <div class="wrap about__row">
+  <div class="wrap">
     <div class="about__text">
-      <p class="kicker reveal">למה קוראים לנו 4X4</p>
-      <h2 class="about__quote">
-        <span class="reveal" style="--d:.06s">״הצלחתם כי אתם</span>
-        <b class="reveal" style="--d:.12s">יודעים להזיז</b>
-        <b class="outline outline--dark reveal" style="--d:.18s">את השטח״</b>
-      </h2>
-      <p class="about__p reveal" style="--d:.24s">ככה אמר לנו ראש ישיבה שעבר אלינו מחברה אחרת, אחרי שהקמפיין שלו הצליח פי שניים.<br>כמו רכב 4X4, אנחנו עוברים בכל שטח, כל קהילה, כל עדה וכל מוסד.</p>
-      <div class="names reveal" style="--d:.3s">
+      <p class="eyebrow">למה קוראים לנו 4X4</p>
+      <p class="q q1">״הצלחתם כי אתם</p>
+      <p class="q q2">יודעים להזיז</p>
+      <p class="q q3 outline">את השטח״</p>
+      <p class="about__p">ככה אמר לנו ראש ישיבה שעבר אלינו מחברה אחרת, אחרי שהקמפיין שלו הצליח פי שניים.<br>כמו רכב 4X4, אנחנו עוברים בכל שטח, כל קהילה, כל עדה וכל מוסד.</p>
+      <div class="names">
         <div><strong>ישראל ברזיקובסקי</strong><span>יועץ אסטרטגי · מגזר חרדי</span></div>
         <div><strong>שמעון דייויס</strong><span>יועץ אסטרטגי · מגזר חרדי</span></div>
       </div>
     </div>
-    <div class="founders">
-      <figure class="founder founder--2 reveal-img"><img src="assets/founder2.png" alt="שמעון דייויס" loading="lazy"></figure>
-      <figure class="founder founder--1 reveal-img" style="--d:.15s"><img src="assets/founder1.png" alt="ישראל ברזיקובסקי" loading="lazy"></figure>
-    </div>
+    <figure class="founder founder--2"><span class="pic"><img src="assets/founder2.png" alt="שמעון דייויס"></span><figcaption><strong>שמעון דייויס</strong><span>יועץ אסטרטגי · מגזר חרדי</span></figcaption></figure>
+    <figure class="founder founder--1"><span class="pic"><img src="assets/founder1.png" alt="ישראל ברזיקובסקי"></span><figcaption><strong>ישראל ברזיקובסקי</strong><span>יועץ אסטרטגי · מגזר חרדי</span></figcaption></figure>
   </div>
 </section>
 
-<!-- ============ CONTACT ============ -->
+<!-- 8 · Contact -->
 <section class="contact" id="contact">
-  <div class="wrap contact__row">
-    <div class="contact__info">
-      <h2 class="contact__title">
-        <span class="reveal">בואו נזיז</span>
-        <span class="outline outline--white reveal" style="--d:.1s">את השטח שלכם<i class="dot dot--md" aria-hidden="true"></i></span>
-      </h2>
-      <div class="people reveal" style="--d:.2s">
-        <a href="tel:0527135362"><span>שמעון דייויס</span><strong dir="ltr">052-713-5362</strong></a>
-        <a href="tel:0506883099"><span>ישראל ברזיקובסקי</span><strong dir="ltr">050-688-3099</strong></a>
+  <div class="wrap">
+    <img class="xbg" src="assets/contact-x.svg" alt="">
+    <div class="info">
+      <h2><span>בואו נזיז</span><span class="r2"><span class="outline">את השטח שלכם</span><i class="mdot" aria-hidden="true"></i></span></h2>
+      <div class="people">
+        <a href="tel:+972506883099"><small>ישראל ברזיקובסקי</small><b>050-688-3099</b></a>
+        <a href="tel:+972527135362"><small>שמעון דייויס</small><b>052-713-5362</b></a>
       </div>
-      <a class="email reveal" style="--d:.28s" href="mailto:4x4x800@gmail.com">4x4x800@gmail.com</a>
+      <a class="mail" href="mailto:4x4x800@gmail.com">4x4x800@gmail.com</a>
     </div>
 
-    <form class="form reveal" style="--d:.15s" id="contactForm" novalidate>
-      <label class="field"><span class="sr">שם מלא</span><input name="name" type="text" placeholder="שם מלא" autocomplete="name" required></label>
-      <label class="field"><span class="sr">שם הארגון</span><input name="org" type="text" placeholder="שם הארגון" autocomplete="organization"></label>
-      <label class="field"><span class="sr">טלפון</span><input name="phone" type="tel" placeholder="טלפון" autocomplete="tel" inputmode="tel" required></label>
-      <fieldset class="ctype">
-        <legend>סוג הקמפיין</legend>
-        <div class="ctype__pills">
-          <label><input type="radio" name="type" value="דינר" checked><span>דינר</span></label>
-          <label><input type="radio" name="type" value="הוראות קבע"><span>הוראות קבע</span></label>
-          <label><input type="radio" name="type" value="גיוס המונים"><span>גיוס המונים</span></label>
-        </div>
+    <!-- TODO(build): connect action to the form backend (CRM / email service) -->
+    <form class="form" action="#" method="post">
+      <h3>נשמח לשמוע על הקמפיין שלכם</h3>
+      <label class="sr-only" for="f-name">שם מלא</label>
+      <input id="f-name" name="name" type="text" placeholder="שם מלא" autocomplete="name" required>
+      <label class="sr-only" for="f-org">שם הארגון</label>
+      <input id="f-org" name="organization" type="text" placeholder="שם הארגון" autocomplete="organization">
+      <label class="sr-only" for="f-tel">טלפון</label>
+      <input id="f-tel" name="phone" type="tel" placeholder="טלפון" autocomplete="tel" required>
+      <fieldset class="pills">
+        <legend class="sr-only">סוג קמפיין</legend>
+        <label><input type="radio" name="type" value="dinner" checked><span>דינר</span></label>
+        <label><input type="radio" name="type" value="standing"><span>הוראות קבע</span></label>
+        <label><input type="radio" name="type" value="crowd"><span>גיוס המונים</span></label>
       </fieldset>
-      <button class="submit" type="submit"><span>שליחה</span><span class="arr" aria-hidden="true">←</span></button>
-      <p class="form__msg" role="status" aria-live="polite"></p>
+      <button class="btn btn-pink submit" type="submit"><span>שליחה</span><span aria-hidden="true">←</span></button>
     </form>
   </div>
 </section>
-
 </main>
 
-<!-- ============ FOOTER ============ -->
+<!-- 9 · Footer -->
 <footer class="footer">
-  <div class="footer__r">
-    <img src="assets/logo.png" alt="4X4" width="110" height="52" loading="lazy">
-    <p>להתראות, בשטח המופלא שלכם.</p>
+  <div class="wrap">
+    <div class="r"><img src="assets/logo.png" alt="4X4"><p>להתראות, בשטח המופלא שלכם.</p></div>
+    <nav aria-label="קישורים משפטיים"><span>© 4X4 קמפיינים ממוקדים</span><a href="#">מדיניות פרטיות</a><a href="#">הצהרת נגישות</a></nav>
   </div>
-  <nav class="footer__links" aria-label="קישורים משפטיים">
-    <span>© 4X4 קמפיינים ממוקדים</span>
-    <a href="#">מדיניות פרטיות</a>
-    <a href="#">הצהרת נגישות</a>
-  </nav>
 </footer>
 
-<!-- ============ STICKY BUTTONS ============ -->
-<div class="sticky">
-  <a class="sticky__btn sticky__btn--phone" href="tel:0506883099" aria-label="התקשרו אלינו"><img src="assets/icon-phone.svg" alt="" width="26" height="26"></a>
-  <a class="sticky__btn sticky__btn--wa" href="https://wa.me/972506883099" target="_blank" rel="noopener" aria-label="כתבו לנו בוואטסאפ"><img src="assets/icon-whatsapp.svg" alt="" width="30" height="30"></a>
-</div>
+<script>
+/* Hero dust particles — exact positions/sizes from Figma (left, top, size, asset index) */
+const DUST=[[55.44,449.35,10.114,0],[1231.15,452.46,4.602,1],[59.01,439.11,12.934,2],[1293.18,496.37,11.657,3],[123.95,417.73,12.514,4],[1305.01,460.43,13.736,5],[62.71,441.08,5.835,6],[1287.23,352.54,6.469,7],[59.73,329.84,13.155,8],[1204.79,356.28,8.466,9],[26.11,358.05,11.23,10],[1291.9,470.94,11.073,11],[3.34,520.22,7.063,12],[1282.47,497.66,14.299,13],[45.37,361.57,5.125,14],[1261.78,454.66,12.533,15],[-3.83,325.05,5.004,16],[1256.85,285.72,9.217,17],[73.52,265.39,9.118,18],[1208.7,460.19,10.922,19],[87.62,476.41,7.422,20],[1255.79,508.02,12.567,21],[141.76,530.2,14.023,22],[1200.06,407.94,4.43,23],[50.85,458.93,13.65,24],[1215.3,353.68,7.275,25]];
+document.querySelector('.dusts').innerHTML=DUST.map(([l,t,s,i])=>`<img class="dust" src="assets/dust-${i}.svg" style="left:${l}px;top:${t}px;width:${s}px;height:${s}px" alt="">`).join('');
 
-<script src="main.js?v=3" defer></script>
+/* Marquee */
+const seq=['מיצוי','שטח','מחיר'];
+const words=Array.from({length:12},(_,i)=>seq[i%3]);
+const mq=words.map(w=>`<span class="w outline">${w}</span><img class="x" src="assets/marquee-x.svg" alt="">`).join('');
+document.querySelectorAll('.marquee .track').forEach(t=>t.innerHTML=mq);
+
+/* Campaigns — replace with live data (no amounts, no donor names) */
+const TYPES={dinner:['דינר','t-dinner'],standing:['הוראות קבע','t-standing'],crowd:['גיוס המונים','t-crowd']};
+const CAMPAIGNS=[
+  {name:'שם המוסד',type:'dinner',active:true},
+  {name:'שם המוסד',type:'standing',active:false},
+  {name:'שם המוסד',type:'crowd',active:false},
+  {name:'שם המוסד',type:'dinner',active:true},
+  {name:'שם המוסד',type:'standing',active:false},
+  {name:'שם המוסד',type:'crowd',active:false},
+  {name:'שם המוסד',type:'dinner',active:true},
+];
+document.querySelector('.band').insertAdjacentHTML('beforeend',CAMPAIGNS.map((c,i)=>`
+  <article class="camp${i%2?' low':''}" data-type="${c.type}" style="left:${i*330}px">
+    <div class="logo-slot">${c.logo?`<img src="${c.logo}" alt="${c.name}">`:'לוגו המוסד'}</div>
+    <div class="meta"><span class="type ${TYPES[c.type][1]}">${TYPES[c.type][0]}</span><span class="st"><i class="${c.active?'on':''}" aria-hidden="true"></i>${c.active?'פעיל':'הסתיים'}</span></div>
+    <h3>${c.name}</h3>
+  </article>`).join(''));
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const f=b.dataset.filter;
+  document.querySelectorAll('.camp').forEach(c=>c.classList.toggle('is-dim',f!=='all'&&c.dataset.type!==f));
+}));
+
+/* Campaign-type tabs */
+const tabs=[...document.querySelectorAll('.tabs [role=tab]')];
+document.querySelectorAll('.pane .txt').forEach(t=>[...t.children].forEach((c,i)=>c.style.setProperty('--i',i)));
+function selectTab(t){
+  if(t.getAttribute('aria-selected')==='true')return;
+  tabs.forEach(x=>{x.setAttribute('aria-selected',x===t);x.tabIndex=x===t?0:-1;});
+  document.querySelectorAll('.pane').forEach(p=>{
+    const on=p.id===t.getAttribute('aria-controls');
+    p.classList.toggle('is-active',on);
+    if(on){p.classList.remove('swap');void p.offsetWidth;p.classList.add('swap');}
+  });
+}
+tabs.forEach((t,i)=>{
+  t.tabIndex=i?-1:0;
+  t.addEventListener('click',()=>selectTab(t));
+  t.addEventListener('keydown',e=>{ // RTL: ArrowLeft moves to the next tab
+    const d=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0;if(!d)return;
+    const n=tabs[(i+d+tabs.length)%tabs.length];n.focus();selectTab(n);
+  });
+});
+
+/* Sticky buttons hide while the contact section (with its own numbers) is in view */
+const contactSec=document.getElementById('contact');
+function updateSticky(){const r=contactSec.getBoundingClientRect();document.body.classList.toggle('at-contact',r.top<innerHeight*.45&&r.bottom>0);}
+addEventListener('scroll',updateSticky,{passive:true});updateSticky();
+
+/* Menu overlay */
+const menuBtn=document.getElementById('menuBtn'),menuEl=document.getElementById('menu');
+function setMenu(open){document.documentElement.classList.toggle('menu-open',open);menuBtn.setAttribute('aria-expanded',open);menuEl.setAttribute('aria-hidden',!open);}
+menuBtn.addEventListener('click',()=>setMenu(!document.documentElement.classList.contains('menu-open')));
+menuEl.querySelectorAll('[data-close]').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);});
+
+/* Mission band: plays its entrance when it scrolls into view */
+const mission=document.querySelector('.mission');
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){mission.classList.add('is-in');o.disconnect();}}),{threshold:.25}).observe(mission);
+
+/* Desktop design is 1440 wide: scale down on narrower screens */
+let Z=1,MOBILE=false;
+function fit(){
+  const w=document.documentElement.clientWidth;MOBILE=w<=900;
+  Z=!MOBILE&&w<1440?w/1440:1;
+  document.documentElement.style.zoom=Z<1?Z:'';
+  const vh=innerHeight/Z;
+  document.documentElement.style.setProperty('--vh',vh+'px');
+  // dust is placed in desktop coordinates around the 4X4 mark: map it onto wherever the mark sits now
+  const m=document.querySelector('.hero .mark'),k=m.offsetWidth/1000;
+  const ds=document.querySelector('.dusts');ds.style.transformOrigin='0 0';
+  ds.style.transform=k===1&&m.offsetLeft===213&&m.offsetTop===215?'':'translate('+(m.offsetLeft-213*k).toFixed(1)+'px,'+(m.offsetTop-215*k).toFixed(1)+'px) scale('+k.toFixed(4)+')';
+}
+fit();addEventListener('resize',fit);
+
+/* =====================================================================
+   MOTION
+   ===================================================================== */
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const easeInOut=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const hero=$('.hero');
+
+/* Hero entrance */
+$$('.hero h1 .wi').forEach((w,i)=>w.style.setProperty('--d',(.35+i*.1)+'s'));
+$$('.hero .dust').forEach((d,i)=>{
+  const r=n=>(Math.sin(i*12.9898+n*78.233)*43758.5453)%1; // stable pseudo-random
+  d.style.setProperty('--dd',(.5+Math.abs(r(1))*.9).toFixed(2)+'s');
+  d.style.setProperty('--fd',(5+Math.abs(r(2))*5).toFixed(2)+'s');
+  d.style.setProperty('--fdl',(-Math.abs(r(3))*6).toFixed(2)+'s');
+  d.style.setProperty('--fx',(r(4)*10).toFixed(1)+'px');
+  d.style.setProperty('--fy',(-6-Math.abs(r(5))*16).toFixed(1)+'px');
+});
+let heroIn=false;
+function revealHero(){
+  if(heroIn)return;heroIn=true;
+  hero.classList.add('is-in');document.body.classList.add('hero-in');
+}
+
+/* Scroll reveals: [selector, type, stagger-step(s), base delay(s)] */
+const REVEALS=[
+  ['.ttl .l1','mask',0,0],['.ttl .hl span','mask',0,.12],['.ttl .hl i','bar',0,.45],['.camps .ttl .sub','up',0,.25],
+  ['.commit .head > p','up',0,.25],['.ccard','up',.14,.1],
+  ['.steps .line','draw',0,.2],['.step','up',.16,.35],
+  ['.tabs','up',0,.2],['.panel','scale',0,.1],['.panel .xphoto','photo',0,.45],['.panel .txt > *','up',.08,.55],['.panel .ghost','left',0,.6],
+  ['.filters','up',0,.2],['.camp','up',.09,.15],
+  ['.statement__big > span','mask',.12,0],['.statement__p','up',0,.3],
+  ['.about .eyebrow','up',0,0],['.about .q','mask',.1,.1],['.about__p','up',0,.4],['.names','up',0,.5],['.founder','scale',.15,.4],
+  ['.contact h2 > span','mask',.12,0],['.contact .people','up',0,.35],['.contact .mail','up',0,.45],['.form','left',0,.15],
+  
+];
+if(!REDUCED){
+  const groups=new Map();
+  REVEALS.forEach(([sel,type,step,base])=>$$(sel).forEach((el,i)=>{
+    el.dataset.r=type;el.style.setProperty('--d',(base+i*step).toFixed(2)+'s');
+  }));
+  // Elements that start fully clipped have no visible area, so watch their parent instead
+  const CLIPPED=['mask','draw','photo','bar'];
+  const watch=new Map();
+  $$('[data-r]').forEach(el=>{
+    const t=CLIPPED.includes(el.dataset.r)?el.parentElement:el;
+    if(!watch.has(t))watch.set(t,[]);
+    watch.get(t).push(el);
+  });
+  const rio=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    rio.unobserve(e.target);
+    watch.get(e.target).forEach(el=>{
+      el.classList.add('is-in');
+      // once revealed, drop the delay so hovers respond instantly
+      const d=parseFloat(el.style.getPropertyValue('--d'))||0;
+      setTimeout(()=>{el.style.setProperty('--d','0s');el.classList.add('is-done');},(d+1.6)*1000);
+    });
+  }),{rootMargin:'0px 0px -12% 0px',threshold:0});
+  watch.forEach((_,t)=>rio.observe(t));
+}
+
+/* Marquee: drifts on its own, speeds up with scroll velocity and follows scroll direction */
+const mqIn=$('.mq-in'),mqTrack=$('.marquee .track');
+let mqX=0,mqDir=1,mqBoost=0;
+
+/* Parallax targets inside sections */
+const PX=[
+  ['.ccard .num',.06],['.panel .ghost',-.08],['.contact .xbg',-.12],
+];
+const PXE=PX.flatMap(([sel,k])=>$$(sel).map(el=>[el,k]));
+const HPX=$$('.hero .px');
+const band=$('.band'),bandBg=$('.band .bg'),camps=$('.camps');
+
+/* Intro */
+const track=$('.intro-track'),intro=$('.intro'),photo=$('.intro-photo'),photoImg=$('.intro-photo img');
+const MASK_W=760,MASK_H=251.679,MAX_S=39.5; // Figma: 760px → 30,000px wide, centred on (720, 442)
+let lastDims="",introP=-1,introTarget=0,lastY=scrollY,smoothY=scrollY;
+
+function introFrame(p){
+  const H=intro.clientHeight,cx=intro.clientWidth/2,cy=H*(442/960);
+  const z=clamp(p/.8);                                 // 0→0.8 : window opens
+  // smoothstep on a log scale = steady, camera-like zoom
+  const base=Math.min(MASK_W,intro.clientWidth*.84),fit2=base/MASK_W;
+  const endS=Math.max(30000*intro.clientWidth/1440,30000*H/960)/base;
+  const s2=Math.exp(Math.log(endS)*z*z*(3-2*z));
+  const w=MASK_W*fit2*s2,h=MASK_H*fit2*s2;
+  const size=w+'px '+h+'px',pos=(cx-w/2)+'px '+(cy-h/2)+'px';
+  photo.style.webkitMaskSize=photo.style.maskSize=size;
+  photo.style.webkitMaskPosition=photo.style.maskPosition=pos;
+  photoImg.style.transform='scale('+lerp(1.18,1,easeInOut(z)).toFixed(4)+')';
+  intro.style.setProperty('--cap',(1-clamp(p/.1)).toFixed(3));   // caption + hint leave first
+  intro.style.opacity=(1-clamp((p-.8)/.15)).toFixed(3);          // 0.8→0.95 : photo dissolves into the hero
+  intro.style.visibility=p>=.999?'hidden':'visible';
+  document.body.classList.toggle('intro-on',p<.85);
+  if(p>.82)revealHero();
+}
+
+function loop(){
+  const y=scrollY;
+  const v=y-lastY;lastY=y;
+  smoothY=lerp(smoothY,y,.12);
+
+  // intro scrub (smoothed for a weighty, film-like feel)
+  if(!REDUCED){
+    const r=track.getBoundingClientRect(),hr=hero.getBoundingClientRect();
+    introTarget=clamp(-r.top/(r.height-hr.height));
+    // smooth while scrubbing, but snap on big jumps (menu links, reloads) or once the intro is behind us
+    const jump=introP<0||Math.abs(introTarget-introP)>.35||r.bottom<hr.height-2;
+    const next=jump?introTarget:lerp(introP,introTarget,.11);
+    const dims=intro.clientWidth+"x"+intro.clientHeight;
+    if(Math.abs(next-introP)>.0004||dims!==lastDims){introP=next;lastDims=dims;introFrame(introP);}
+
+    // hero parallax once it starts scrolling away
+    const out=Math.max(0,-(r.top+(r.height-hr.height)))/Z;
+    HPX.forEach(el=>el.style.translate='0 '+(out*(+el.dataset.speed)).toFixed(1)+'px');
+
+    // marquee
+    if(v!==0)mqDir=v>0?1:-1;
+    mqBoost=lerp(mqBoost,Math.min(Math.abs(v)*.6,24),.08);
+    const T=mqTrack.offsetWidth+17.6;
+    mqX=(mqX+mqDir*(.6+mqBoost))%T;if(mqX<0)mqX+=T;
+    mqIn.style.transform='translateX('+mqX.toFixed(2)+'px)';
+
+    // section parallax
+    const vh=innerHeight;
+    PXE.forEach(([el,k])=>{
+      const b=el.parentElement.getBoundingClientRect();
+      const c=(b.top+b.height/2-vh/2)/Z;
+      el.style.translate='0 '+(c*k).toFixed(1)+'px';
+    });
+    // tilted band drifts sideways with scroll, background words drift the other way
+    const cb=camps.getBoundingClientRect();
+    const prog=(vh-cb.top)/(vh+cb.height);
+    if(MOBILE&&prog>-.1&&prog<1.1){
+      // small screens: slide the whole run of cards past, moving along the band's 5° slope so the cards in view stay at the same height
+      const sc=parseFloat(getComputedStyle(band).getPropertyValue('--s'))||1;
+      const vw=band.parentElement.clientWidth,ext=2280*sc,g=20;
+      const q=clamp((prog-.12)/.62);
+      const tx=lerp(0,Math.min(0,vw-2*g-ext),q),ty=-(vw/2-g-tx)*Math.tan(5*Math.PI/180)+40; // band's left edge sits on the content edge
+      band.style.translate=tx.toFixed(1)+'px '+ty.toFixed(1)+'px';
+      bandBg.style.translate=((prog-.5)*300).toFixed(1)+'px 0';
+    }else if(!MOBILE&&prog>-.1&&prog<1.1){
+      band.style.translate=((prog-.5)*-260).toFixed(1)+'px 0';
+      bandBg.style.translate=((prog-.5)*420).toFixed(1)+'px 0';
+    }
+  }
+  requestAnimationFrame(loop);
+}
+
+const mqWrap=$('.mq-in');mqWrap.style.display='flex';mqWrap.style.flexShrink='0';
+$('.intro-hint').addEventListener('click',()=>{
+  const r=track.getBoundingClientRect();
+  scrollTo({top:scrollY+(r.height-hero.getBoundingClientRect().height)*1.0,behavior:'smooth'});
+});
+
+if(REDUCED){
+  revealHero();mission.classList.add('is-in');
+}else{
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('is-loaded')));
+  setTimeout(()=>document.body.classList.add('is-scrubbing'),2600);
+  loop();
+}
+</script>
 </body>
 </html>
