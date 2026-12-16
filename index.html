@@ -244,10 +244,11 @@ html.menu-open,html.menu-open body{overflow:hidden}
 .about .wrap{height:1018px}
 .about__text{position:absolute;right:120px;top:230px;width:580px;display:flex;flex-direction:column;gap:22px;align-items:flex-start}
 .about .eyebrow{font-weight:700;font-size:20px;line-height:1.5;color:var(--pink);white-space:nowrap}
-.about .q{font-size:64px;line-height:.95;color:var(--ink);white-space:nowrap}
+.about__quote{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin:2px 0 8px}
+.about .q{display:block;font-size:68px;line-height:.9;color:var(--ink);white-space:nowrap}
 .about .q1{font-weight:300}
 .about .q2,.about .q3{font-weight:800}
-.about .q3{--sw:1.5px;--sc:var(--ink);color:transparent}
+.about .q3{--sw:2px;--sc:var(--ink);color:transparent}
 .about__p{width:560px;font-weight:300;font-size:20px;line-height:1.5;color:rgba(22,19,42,.78)}
 .names{display:flex;gap:40px;line-height:1.5;white-space:nowrap}
 .names > div,.founder figcaption{display:flex;flex-direction:column;gap:2px}
@@ -759,9 +760,11 @@ body.at-contact .sticky{opacity:0;pointer-events:none} /* the contact section ha
   <div class="wrap">
     <div class="about__text">
       <p class="eyebrow">למה קוראים לנו 4X4</p>
-      <p class="q q1">״הצלחתם כי אתם</p>
-      <p class="q q2">יודעים להזיז</p>
-      <p class="q q3 outline">את השטח״</p>
+      <h2 class="about__quote">
+        <span class="q q1">״הצלחתם כי אתם</span>
+        <span class="q q2">יודעים להזיז</span>
+        <span class="q q3 outline">את השטח״</span>
+      </h2>
       <p class="about__p">ככה אמר לנו ראש ישיבה שעבר אלינו מחברה אחרת, אחרי שהקמפיין שלו הצליח פי שניים.<br>כמו רכב 4X4, אנחנו עוברים בכל שטח, כל קהילה, כל עדה וכל מוסד.</p>
       <div class="names">
         <div><strong>ישראל ברזיקובסקי</strong><span>יועץ אסטרטגי · מגזר חרדי</span></div>
