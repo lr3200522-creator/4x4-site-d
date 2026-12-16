@@ -157,9 +157,12 @@ html.menu-open,html.menu-open body{overflow:hidden}
 .commit .head p{width:300px;font-weight:300;font-size:19px;line-height:1.5;color:rgba(22,19,42,.75)}
 .commit .cards{display:flex;gap:24px;align-items:flex-start}
 .ccard{position:relative;width:352px;height:420px;background:var(--card);border:1px solid var(--card-line);border-radius:28px;box-shadow:0 20px 50px rgba(51,26,102,.08);overflow:hidden}
-.ccard .num{--sw:2px;--sc:rgba(22,19,42,.22);position:absolute;left:-21px;top:59px;font-weight:900;font-size:420px;line-height:.8;white-space:nowrap;direction:ltr}
-.ccard .v{position:absolute;right:35px;top:205px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
-.ccard.first .v{top:178px}
+.ccard .num{--sw:2px;--sc:rgba(22,19,42,.22);position:absolute;font-family:"Heebo",sans-serif;font-weight:900;font-size:420px;line-height:.8;white-space:nowrap;direction:ltr}
+.ccard:nth-child(1) .num{left:-38px;top:-62px}
+.ccard:nth-child(2) .num{left:-88px;top:-19px}
+.ccard:nth-child(3) .num{left:-70px;top:-25px}
+.ccard .v{position:absolute;left:35px;top:205px;width:280px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.ccard.first .v{left:45px}
 .pill{display:inline-flex;align-items:center;padding:5px 14px;border-radius:100px;font-weight:700;font-size:14px;line-height:1.5;color:#fff;white-space:nowrap}
 .ccard h3{font-weight:800;font-size:64px;line-height:.95;color:var(--ink);white-space:nowrap}
 .ccard p{width:280px;font-weight:300;font-size:18px;line-height:1.5;color:rgba(22,19,42,.8)}
@@ -298,27 +301,8 @@ html.menu-open,html.menu-open body{overflow:hidden}
 /* =====================================================================
    MOTION
    ===================================================================== */
-:root{--ease:cubic-bezier(.16,1,.3,1);--ease-io:cubic-bezier(.65,0,.35,1);--vh:100vh;--intro:1700px}
+:root{--ease:cubic-bezier(.16,1,.3,1);--ease-io:cubic-bezier(.65,0,.35,1);--vh:100vh}
 
-/* ---- Intro: logo as a window (scroll-scrubbed) ---- */
-.intro-track{position:relative;height:calc(1000px + var(--intro))}
-.intro-track .hero{position:sticky;top:0}
-.intro{position:fixed;inset:0;z-index:60;background:var(--night-900);overflow:hidden;will-change:opacity}
-.intro-photo{position:absolute;inset:0;-webkit-mask:url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9Ijc2MCIgaGVpZ2h0PSIyNTEuNjc5IiB2aWV3Qm94PSIwIDAgNzYwIDI1MS42NzkiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+IDxwYXRoIGQ9Ik01OC4wNzk3IDBIMTkxLjYxM0wyNzQuNTEzIDEyNi4wODhMMjMzLjgwOCAxODguMTM4SDEzMi41NDFWMjUxLjY3OUg1OC4wNzk3VjE4OC4xMzhIMFYxMTMuMTgxSDU4LjA3OTdWMFpNMTMyLjU0MSA0NS4xNzMxTDE3Ny4yMTcgMTEzLjE4MUgxMzIuNTQxVjQ1LjE3MzFaTTI1Mi42NzEgMEgzNDEuNTI4TDM4MC4yNDggNTguNTc2MUw0MTguNDcyIDBINTA3LjMyOUw0MjQuOTI1IDEyNi4wODhMNTA3LjMyOSAyNTEuNjc5SDQxOC40NzJMMzgwLjI0OCAxOTMuNTk5TDM0MS41MjggMjUxLjY3OUgyNTIuNjcxTDMzNS41NzIgMTI2LjA4OEwyNTIuNjcxIDBaTTU2OC44ODMgMEg3MDIuNDE3VjExMy4xODFINzYwVjE4OC4xMzhINzAyLjQxN1YyNTEuNjc5SDYyNy45NTZWMTg4LjEzOEg1MjYuNjg4TDQ4NS45ODMgMTI2LjA4OEw1NjguODgzIDBaTTYyNy45NTYgNDUuMTczMVYxMTMuMTgxSDU4My4yNzlMNjI3Ljk1NiA0NS4xNzMxWiIgZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGZpbGw9IndoaXRlIi8+IDwvc3ZnPg==") no-repeat;mask:url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9Ijc2MCIgaGVpZ2h0PSIyNTEuNjc5IiB2aWV3Qm94PSIwIDAgNzYwIDI1MS42NzkiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+IDxwYXRoIGQ9Ik01OC4wNzk3IDBIMTkxLjYxM0wyNzQuNTEzIDEyNi4wODhMMjMzLjgwOCAxODguMTM4SDEzMi41NDFWMjUxLjY3OUg1OC4wNzk3VjE4OC4xMzhIMFYxMTMuMTgxSDU4LjA3OTdWMFpNMTMyLjU0MSA0NS4xNzMxTDE3Ny4yMTcgMTEzLjE4MUgxMzIuNTQxVjQ1LjE3MzFaTTI1Mi42NzEgMEgzNDEuNTI4TDM4MC4yNDggNTguNTc2MUw0MTguNDcyIDBINTA3LjMyOUw0MjQuOTI1IDEyNi4wODhMNTA3LjMyOSAyNTEuNjc5SDQxOC40NzJMMzgwLjI0OCAxOTMuNTk5TDM0MS41MjggMjUxLjY3OUgyNTIuNjcxTDMzNS41NzIgMTI2LjA4OEwyNTIuNjcxIDBaTTU2OC44ODMgMEg3MDIuNDE3VjExMy4xODFINzYwVjE4OC4xMzhINzAyLjQxN1YyNTEuNjc5SDYyNy45NTZWMTg4LjEzOEg1MjYuNjg4TDQ4NS45ODMgMTI2LjA4OEw1NjguODgzIDBaTTYyNy45NTYgNDUuMTczMVYxMTMuMTgxSDU4My4yNzlMNjI3Ljk1NiA0NS4xNzMxWiIgZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGZpbGw9IndoaXRlIi8+IDwvc3ZnPg==") no-repeat;-webkit-mask-size:760px 251.68px;mask-size:760px 251.68px;will-change:mask-size,mask-position}
-.intro-photo img{width:100%;height:100%;object-fit:cover;transform-origin:50% 46%;will-change:transform}
-.intro-cap{position:absolute;left:0;right:0;top:70%;text-align:center;font-size:26px;color:#d8d5e6;white-space:nowrap}
-.intro-cap b{font-weight:700;color:#fff}
-.intro-hint{position:absolute;left:0;right:0;top:calc(100% - 60px);margin:auto;width:max-content;font-weight:700;font-size:14px;line-height:1.5;color:#cfcbe0}
-.intro-hint span{display:inline-block;animation:hint 1.8s var(--ease-io) infinite}
-@keyframes hint{0%,100%{transform:translateY(-2px);opacity:.6}50%{transform:translateY(4px);opacity:1}}
-/* intro's own entrance on load */
-.intro-photo{opacity:0;transform:scale(.94);transition:opacity 1.4s var(--ease),transform 1.8s var(--ease)}
-.intro-cap,.intro-hint{opacity:0;translate:0 16px;transition:opacity 1s var(--ease),translate 1.2s var(--ease)}
-.is-loaded .intro-photo{opacity:1;transform:none}
-.is-loaded .intro-cap{opacity:var(--cap,1);translate:0 0;transition-delay:.6s}
-.is-loaded .intro-hint{opacity:var(--cap,1);translate:0 0;transition-delay:1.1s}
-.is-scrubbing .intro-cap,.is-scrubbing .intro-hint{transition:none}
-body.intro-on .sticky{opacity:0;pointer-events:none}
 .sticky{transition:opacity .8s var(--ease)}
 body.at-contact .sticky{opacity:0;pointer-events:none} /* the contact section has its own numbers */
 
@@ -413,9 +397,6 @@ body.at-contact .sticky{opacity:0;pointer-events:none} /* the contact section ha
 .marquee .track{animation:none}
 
 @media (prefers-reduced-motion:reduce){
-  .intro{display:none}
-  .intro-track{height:auto}
-  .intro-track .hero{position:relative}
   *,*::before,*::after{animation:none!important;transition:none!important}
   [data-r],[data-in],.hero .mark,.hero .mark-outline,.hero .dust{opacity:1!important;transform:none!important;translate:none!important;clip-path:none!important;filter:none!important}
   .hero h1 .wi,.hero h1 .dot{transform:none!important}
@@ -428,7 +409,7 @@ body.at-contact .sticky{opacity:0;pointer-events:none} /* the contact section ha
    MOBILE (≤900px): own layout instead of scaling the 1440 design down
    ===================================================================== */
 @media (max-width:900px){
-  :root{--intro:1100px;--gut:20px}
+  :root{--gut:20px}
   .wrap{width:100%;max-width:680px;padding-inline:var(--gut)!important}
 
   /* section titles: sized to the screen, bar sits under the bold line */
@@ -468,7 +449,6 @@ body.at-contact .sticky{opacity:0;pointer-events:none} /* the contact section ha
   .sticky .tel img{width:22px;height:22px}.sticky .wa img{width:25px;height:25px}
 
   /* hero */
-  .intro-track{height:calc(100svh + var(--intro))}
   .hero .wrap{height:100svh;min-height:600px;max-width:none;padding:0}
   .hero .logo{right:18px;top:18px;width:92px;height:44px}
   .hero .login{left:16px;top:22px;padding:7px 13px;font-size:13px}
@@ -481,7 +461,6 @@ body.at-contact .sticky{opacity:0;pointer-events:none} /* the contact section ha
   .hero .lead{position:static;width:auto;max-width:360px;font-size:17px}
   .hero .ctas{position:static;flex-direction:column-reverse;align-items:stretch;width:100%;max-width:360px;gap:10px}
   .btn{justify-content:center;padding:15px 22px;font-size:16px}
-  .intro-cap{font-size:21px}
 
   /* marquee */
   .marquee{height:52px}
@@ -493,8 +472,8 @@ body.at-contact .sticky{opacity:0;pointer-events:none} /* the contact section ha
   .commit .head p{width:auto;font-size:17px}
   .commit .cards{flex-direction:column;gap:16px;width:100%}
   .ccard{width:100%;height:auto;min-height:250px;padding:150px 24px 28px}
-  .ccard .num{font-size:240px;top:14px;left:auto;right:16px;--sc:rgba(22,19,42,.16)}
-  .ccard .v,.ccard.first .v{position:relative;right:auto;top:auto;gap:10px}
+  .ccard .num,.ccard:nth-child(n) .num{font-size:240px;top:-20px;left:auto;right:16px;--sc:rgba(22,19,42,.16)}
+  .ccard .v,.ccard.first .v{position:relative;left:auto;top:auto;width:auto;gap:10px}
   .ccard h3{font-size:48px}
   .ccard p{width:auto;max-width:300px;font-size:17px}
 
@@ -599,9 +578,7 @@ body.at-contact .sticky{opacity:0;pointer-events:none} /* the contact section ha
 </div>
 
 <main>
-<!-- 1 · Hero, with the "logo as a window" intro (Figma: B · פתיח · הלוגו כחלון 0–4).
-     The track gives the intro its scroll distance; the hero stays pinned while the window opens. -->
-<div class="intro-track">
+<!-- 1 · Hero -->
 <header class="hero" id="top">
   <div class="wrap">
     <img class="logo" src="assets/logo.png" alt="4X4 · חזק בשטח בשבילך" data-in style="--d:.1s">
@@ -624,15 +601,7 @@ body.at-contact .sticky{opacity:0;pointer-events:none} /* the contact section ha
       </div>
     </div>
   </div>
-
-  <!-- Intro overlay -->
-  <div class="intro" aria-hidden="true">
-    <div class="intro-photo"><img src="assets/intro-hall.jpg" alt=""></div>
-    <p class="intro-cap"><b>קהילה שלמה</b>. קמפיין אחד.</p>
-    <button class="intro-hint" type="button" tabindex="-1">גללו למטה <span>↓</span></button>
-  </div>
 </header>
-</div>
 
 <!-- 2 · Marquee -->
 <div class="marquee" aria-hidden="true"><div class="mq-in"><div class="track"></div><div class="track"></div></div></div>
@@ -1008,47 +977,16 @@ const PXE=PX.flatMap(([sel,k])=>$$(sel).map(el=>[el,k]));
 const HPX=$$('.hero .px');
 const band=$('.band'),bandBg=$('.band .bg'),camps=$('.camps');
 
-/* Intro */
-const track=$('.intro-track'),intro=$('.intro'),photo=$('.intro-photo'),photoImg=$('.intro-photo img');
-const MASK_W=760,MASK_H=251.679,MAX_S=39.5; // Figma: 760px → 30,000px wide, centred on (720, 442)
-let lastDims="",introP=-1,introTarget=0,lastY=scrollY,smoothY=scrollY;
-
-function introFrame(p){
-  const H=intro.clientHeight,cx=intro.clientWidth/2,cy=H*(442/960);
-  const z=clamp(p/.8);                                 // 0→0.8 : window opens
-  // smoothstep on a log scale = steady, camera-like zoom
-  const base=Math.min(MASK_W,intro.clientWidth*.84),fit2=base/MASK_W;
-  const endS=Math.max(30000*intro.clientWidth/1440,30000*H/960)/base;
-  const s2=Math.exp(Math.log(endS)*z*z*(3-2*z));
-  const w=MASK_W*fit2*s2,h=MASK_H*fit2*s2;
-  const size=w+'px '+h+'px',pos=(cx-w/2)+'px '+(cy-h/2)+'px';
-  photo.style.webkitMaskSize=photo.style.maskSize=size;
-  photo.style.webkitMaskPosition=photo.style.maskPosition=pos;
-  photoImg.style.transform='scale('+lerp(1.18,1,easeInOut(z)).toFixed(4)+')';
-  intro.style.setProperty('--cap',(1-clamp(p/.1)).toFixed(3));   // caption + hint leave first
-  intro.style.opacity=(1-clamp((p-.8)/.15)).toFixed(3);          // 0.8→0.95 : photo dissolves into the hero
-  intro.style.visibility=p>=.999?'hidden':'visible';
-  document.body.classList.toggle('intro-on',p<.85);
-  if(p>.82)revealHero();
-}
+let lastY=scrollY,smoothY=scrollY;
 
 function loop(){
   const y=scrollY;
   const v=y-lastY;lastY=y;
   smoothY=lerp(smoothY,y,.12);
 
-  // intro scrub (smoothed for a weighty, film-like feel)
   if(!REDUCED){
-    const r=track.getBoundingClientRect(),hr=hero.getBoundingClientRect();
-    introTarget=clamp(-r.top/(r.height-hr.height));
-    // smooth while scrubbing, but snap on big jumps (menu links, reloads) or once the intro is behind us
-    const jump=introP<0||Math.abs(introTarget-introP)>.35||r.bottom<hr.height-2;
-    const next=jump?introTarget:lerp(introP,introTarget,.11);
-    const dims=intro.clientWidth+"x"+intro.clientHeight;
-    if(Math.abs(next-introP)>.0004||dims!==lastDims){introP=next;lastDims=dims;introFrame(introP);}
-
-    // hero parallax once it starts scrolling away
-    const out=Math.max(0,-(r.top+(r.height-hr.height)))/Z;
+    // hero parallax as it scrolls away
+    const out=Math.max(0,-hero.getBoundingClientRect().top)/Z;
     HPX.forEach(el=>el.style.translate='0 '+(out*(+el.dataset.speed)).toFixed(1)+'px');
 
     // marquee
@@ -1085,16 +1023,11 @@ function loop(){
 }
 
 const mqWrap=$('.mq-in');mqWrap.style.display='flex';mqWrap.style.flexShrink='0';
-$('.intro-hint').addEventListener('click',()=>{
-  const r=track.getBoundingClientRect();
-  scrollTo({top:scrollY+(r.height-hero.getBoundingClientRect().height)*1.0,behavior:'smooth'});
-});
 
 if(REDUCED){
   revealHero();mission.classList.add('is-in');
 }else{
-  requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('is-loaded')));
-  setTimeout(()=>document.body.classList.add('is-scrubbing'),2600);
+  requestAnimationFrame(()=>requestAnimationFrame(revealHero)); // hero plays its entrance on load
   loop();
 }
 </script>
