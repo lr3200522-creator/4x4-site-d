@@ -206,6 +206,9 @@ html.menu-open,html.menu-open body{overflow:hidden}
 .panel .cta{display:inline-flex;gap:10px;align-items:center;padding-bottom:6px;border-bottom:2px solid var(--pink);font-weight:700;font-size:18px;line-height:1.5;color:#fff}
 .panel .cta span{transition:transform .35s var(--ease)}
 .panel .cta:hover span{transform:translateX(-6px)}
+.panel .hi{font-weight:700;font-size:20px;line-height:1.4;color:var(--yellow);max-width:433px}
+.panel .txt.tight{gap:14px;top:36px}
+.panel .txt.tight ul{gap:12px}
 .panel .txt{position:absolute;right:92px;top:50px;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
 .panel .pill{background:var(--yellow);color:var(--night-900)}
 .panel .k{font-weight:300;font-size:56px;line-height:1.5;color:#fff;white-space:nowrap}
@@ -550,7 +553,8 @@ body.at-contact .sticky{opacity:0;pointer-events:none} /* the contact section ha
   .panel{width:100%;height:auto;display:grid;border-radius:24px}
   .pane{position:relative;inset:auto;grid-area:1/1}
   .panel .xphoto{position:relative;inset:auto;width:min(74%,300px);aspect-ratio:380/376;margin:28px auto 0}
-  .panel .txt{position:relative;right:auto;top:auto;padding:22px 22px 30px;gap:14px}
+  .panel .txt,.panel .txt.tight{position:relative;right:auto;top:auto;padding:22px 22px 30px;gap:14px}
+  .panel .hi{font-size:17px}
   .panel .k,.panel h3{font-size:min(34px,8.4vw)}
   .panel .k{line-height:1.2}
   .panel li{white-space:normal;align-items:flex-start;font-size:16px}
@@ -727,7 +731,7 @@ body.at-contact .sticky{opacity:0;pointer-events:none} /* the contact section ha
       </article>
       <article class="ccard">
         <span class="num outline" aria-hidden="true">3</span>
-        <div class="v"><span class="pill" style="background:var(--lilac)">כסף אמיתי</span><h3>מיצוי</h3><p>מלווים עד שהכסף נגבה בפועל, ברובו במזומן, ולא רק בהוראות קבע.</p></div>
+        <div class="v"><span class="pill" style="background:var(--lilac)">כסף אמיתי</span><h3>מיצוי</h3><p>מלווים עד שהכסף יושב בחשבון העמותה בפועל, ולא רק בהוראות קבע.</p></div>
       </article>
     </div>
   </div>
@@ -742,9 +746,9 @@ body.at-contact .sticky{opacity:0;pointer-events:none} /* the contact section ha
       <ol style="display:contents">
       <li class="step" style="right:0"><span class="n">01</span><h3>ירידה לשטח</h3><p>תחקיר יסודי כולל אתגרים, חוזקות ומכשולים.</p></li>
       <li class="step" style="right:245px"><span class="n">02</span><h3>הבנת בסיס</h3><p>היכרות מעמיקה עם הקהילה, מגזריה ועדותיה.</p></li>
-      <li class="step" style="right:490px"><span class="n">03</span><h3>פתרונות מותאמים</h3><p>אסטרטגיה לפי אופי הארגון והקהל.</p></li>
-      <li class="step" style="right:735px"><span class="n">04</span><h3>ליווי צמוד</h3><p>איתכם לאורך כל הדרך, עד הגבייה.</p></li>
-      <li class="step last" style="right:980px"><span class="n">05</span><h3>חתירה ליעדים</h3><p>יעדים ברורים ולוחות זמנים שעומדים בהם.</p></li>
+      <li class="step" style="right:490px"><span class="n">03</span><h3>פתרונות מותאמים</h3><p>אסטרטגיה לפי אופי הארגון, התורמים והפעילים.</p></li>
+      <li class="step" style="right:735px"><span class="n">04</span><h3>ליווי צמוד</h3><p>לאורך כל הדרך: משלב התכנון, דרך כל ההפקה ועד הגבייה. אנחנו עושים הכל.</p></li>
+      <li class="step last" style="right:980px"><span class="n">05</span><h3>הגעה ליעד ומעבר לו</h3><p>ב־80% עד 90% מהקמפיינים היעד נעבר משמעותית.</p></li>
       </ol>
     </div>
   </div>
@@ -766,9 +770,10 @@ body.at-contact .sticky{opacity:0;pointer-events:none} /* the contact section ha
       <div class="pane is-active" role="tabpanel" id="panel-dinner" aria-labelledby="tab-dinner">
         <div class="xphoto"><img src="assets/x-photo-dinner.png" alt="אולם דינר מלא"></div>
         <div class="txt">
-          <span class="pill">לבתי כנסת ומוסדות שבונים</span>
-          <p class="k">מיצוי:</p>
+          <span class="pill">בתי כנסת / מוסדות חינוך</span>
+          <p class="k">בנייה:</p>
           <h3>כסף אמיתי,<br>לא רק התחייבויות</h3>
+          <p class="hi">הצלחה מעבר ליעד. כאן נמצאות ההצלחות הגדולות שלנו</p>
           <ul>
             <li><img src="assets/bullet-pink.svg" alt="">תוכנית עבודה ולוח מועדים מול ההנהלה</li>
             <li><img src="assets/bullet-pink.svg" alt="">ספקים במחיר מוזל, תשלום ישיר אליהם</li>
@@ -779,23 +784,32 @@ body.at-contact .sticky{opacity:0;pointer-events:none} /* the contact section ha
       </div>
       <div class="pane" role="tabpanel" id="panel-standing" aria-labelledby="tab-standing">
         <div class="xphoto x-mask"><img src="assets/type-standing.jpg" alt="ערב החתמה לקופת צדקה"></div>
-        <div class="txt">
+        <div class="txt tight">
           <span class="pill">לקופות צדקה וקהילות</span>
           <p class="k">שטח + אסטרטגיה:</p>
           <h3>החתמה המונית,<br>בשיטה שפיצחנו</h3>
-          <p class="body">בדרך כלל מגיעים ליעד תוך כשלושה חודשים.</p>
-          <a class="cta" href="#contact">דברו איתנו על הוראות קבע <span aria-hidden="true">←</span></a>
+          <ul>
+            <li><img src="assets/bullet-pink.svg" alt="">מיצוי נכון של הפוטנציאל, במחיר מוזל</li>
+            <li><img src="assets/bullet-pink.svg" alt="">לא מוותרים על אף אחד</li>
+            <li><img src="assets/bullet-pink.svg" alt="">קבוצת VIP לסכומים גבוהים</li>
+            <li><img src="assets/bullet-pink.svg" alt="">מקימים ומלווים שגרירים לאורך כל הקמפיין</li>
+            <li><img src="assets/bullet-pink.svg" alt="">קמפיין פנימי משמעותי שמפעיל את כל הקהילה</li>
+          </ul>
         </div>
         <span class="ghost outline" aria-hidden="true">קבע</span>
       </div>
       <div class="pane" role="tabpanel" id="panel-crowd" aria-labelledby="tab-crowd">
         <div class="xphoto x-mask"><img src="assets/type-crowd.jpg" alt="כנס קהילה"></div>
-        <div class="txt">
+        <div class="txt tight">
           <span class="pill">למוסדות שמגייסים מקהל רחב</span>
           <p class="k">הנעת שטח:</p>
-          <h3>מפעילים את<br>כל הקהילה</h3>
-          <p class="body">לא רק את התורמים הגדולים.</p>
-          <a class="cta" href="#contact">דברו איתנו על גיוס המונים <span aria-hidden="true">←</span></a>
+          <h3>כסף אמיתי,<br>אין פייקים</h3>
+          <p class="hi">אנחנו לא מכניסים פייקים לקמפיינים שלנו.</p>
+          <ul>
+            <li><img src="assets/bullet-pink.svg" alt="">תרומות אמיתיות</li>
+            <li><img src="assets/bullet-pink.svg" alt="">הפעלת שטח נכונה</li>
+            <li><img src="assets/bullet-pink.svg" alt="">מחיר מוזל</li>
+          </ul>
         </div>
         <span class="ghost outline" aria-hidden="true">גיוס</span>
       </div>
@@ -858,7 +872,7 @@ body.at-contact .sticky{opacity:0;pointer-events:none} /* the contact section ha
         <span class="q q1">״הצלחתם כי אתם</span>
         <span class="q q2">יודעים להזיז<br>את השטח״</span>
       </h2>
-      <p class="about__p">ככה אמר לנו ראש ישיבה שעבר אלינו מחברה אחרת, אחרי שהקמפיין שלו הצליח פי שניים.<br>כמו רכב 4X4, אנחנו עוברים בכל שטח, כל קהילה, כל עדה וכל מוסד.</p>
+      <p class="about__p">ככה סיכם את זה ראש ישיבה שהכפיל איתנו את היעד של הקמפיין שלו.<br>כמו רכב 4X4, אנחנו עוברים בשטח בלי לחשוש מהבורות והאתגרים, ומצליחים להניע את השטח.</p>
     </div>
     <figure class="founder founder--2"><span class="pic"><img src="assets/founder2.png" alt="שמעון דייויס"></span><figcaption><strong>שמעון דייויס</strong><span>יועץ אסטרטגי · מגזר חרדי</span></figcaption></figure>
     <figure class="founder founder--1"><span class="pic"><img src="assets/founder1.png" alt="ישראל ברזיקובסקי"></span><figcaption><strong>ישראל ברזיקובסקי</strong><span>יועץ אסטרטגי · מגזר חרדי</span></figcaption></figure>
