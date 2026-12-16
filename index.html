@@ -988,9 +988,6 @@ function loop(){
   smoothY=lerp(smoothY,y,.12);
 
   if(!REDUCED){
-    // hero parallax as it scrolls away
-    const out=Math.max(0,-hero.getBoundingClientRect().top)/Z;
-    HPX.forEach(el=>el.style.translate='0 '+(out*(+el.dataset.speed)).toFixed(1)+'px');
 
     // marquee
     if(v!==0)mqDir=v>0?1:-1;
