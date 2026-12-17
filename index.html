@@ -242,62 +242,83 @@ html.menu-open,html.menu-open body{overflow:hidden}
 .camp h3{font-weight:700;font-size:22px;line-height:1.5;color:var(--ink-2);white-space:nowrap}
 .t-dinner{color:var(--pink)} .t-standing{color:#c79a12} .t-crowd{color:var(--purple)}
 
-/* card arrow button (only on campaigns with details) */
-.camp__more{position:absolute;left:22px;bottom:22px;width:46px;height:46px;border-radius:50%;background:var(--ink-2);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(21,16,42,.25);transition:background-color .3s,transform .4s var(--ease),box-shadow .4s var(--ease)}
+/* card arrow button (only on campaigns with details) · Figma: אפשרות 2 */
+.camp__more{position:absolute;left:22px;bottom:22px;width:46px;height:46px;border-radius:50%;background:var(--ink-2);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(21,16,42,.25);transition:box-shadow .4s var(--ease),transform .4s var(--ease);isolation:isolate}
+.camp__more::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--brand-grad);opacity:0;transition:opacity .35s;z-index:-1}
 .camp__more svg{transition:transform .4s var(--ease)}
-.camp__more:hover{background:var(--pink);transform:scale(1.08);box-shadow:0 12px 26px rgba(219,76,153,.45)}
+.camp__more:hover,.camp__more:focus-visible{box-shadow:0 12px 26px rgba(92,63,152,.45);transform:translateY(-2px)}
+.camp__more:hover::before,.camp__more:focus-visible::before{opacity:1}
 .camp__more:hover svg{transform:translateX(-3px)}
-.camp__more::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid rgba(219,76,153,.55);animation:ring 2.6s var(--ease) infinite}
 .camp.is-dim .camp__more{pointer-events:none}
 
-/* ===== Campaign popup ===== */
+/* ===== Campaign popup · Figma: אפשרות 2 · כרטיס אור עם גלריה ===== */
 html.modal-open,html.modal-open body{overflow:hidden}
 .cm{padding:40px;border:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;overflow:auto;display:none}
 .cm[open]{display:grid}
 .cm::backdrop{background:rgba(14,8,30,.72);backdrop-filter:blur(6px);opacity:0;transition:opacity .4s}
 .cm.is-in::backdrop{opacity:1}
-.cm__box{position:relative;width:1040px;margin:auto;display:grid;grid-template-columns:1fr 480px;background:#fff;border-radius:32px;overflow:hidden;box-shadow:0 40px 100px rgba(13,0,38,.45);color:var(--ink);opacity:0;transform:translateY(30px) scale(.97);transition:opacity .45s var(--ease),transform .6s var(--ease)}
+.cm__box{position:relative;width:1200px;margin:auto;padding:24px 28px 40px;background:#fff;border-radius:32px;overflow:hidden;box-shadow:0 40px 100px rgba(13,0,38,.45);color:var(--ink);opacity:0;transform:translateY(30px) scale(.97);transition:opacity .45s var(--ease),transform .6s var(--ease)}
 .cm.is-in .cm__box{opacity:1;transform:none}
-.cm__close{position:absolute;top:18px;left:18px;z-index:3;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 6px 16px rgba(0,0,0,.18);transition:transform .3s var(--ease)}
-.cm__close span::before,.cm__close span::after{content:"";position:absolute;top:21px;left:13px;width:18px;height:2px;border-radius:2px;background:var(--ink)}
-.cm__close span::before{transform:rotate(45deg)}.cm__close span::after{transform:rotate(-45deg)}
-.cm__close:hover{transform:rotate(90deg)}
-.cm__gallery{order:2;background:var(--night-900);padding:14px;display:flex;flex-direction:column;gap:10px}
-.cm__main{position:relative;flex:1;min-height:420px;border-radius:22px;overflow:hidden}
-.cm__main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cm__main img.swap{animation:cmswap .6s var(--ease)}
-@keyframes cmswap{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
-.cm__thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.cm__thumbs button{height:86px;border-radius:14px;overflow:hidden;opacity:.55;outline-offset:2px;transition:opacity .3s}
-.cm__thumbs button[aria-current],.cm__thumbs button:hover{opacity:1}
-.cm__thumbs button[aria-current]{box-shadow:0 0 0 2px var(--pink)}
-.cm__thumbs img{width:100%;height:100%;object-fit:cover}
-.cm__body{padding:44px 44px 40px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
-.cm__meta{display:flex;gap:16px;align-items:center}
-.cm__type{font-weight:700;font-size:15px}
-.cm__st{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--muted)}
+.cm__box:focus{outline:none}
+.cm__gallery{display:flex;gap:14px;height:300px}
+.cm__ph{position:relative;flex:0 0 300px;height:300px;border-radius:20px;overflow:hidden;opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.cm__ph--big{flex-basis:520px}
+.cm.is-in .cm__ph{opacity:1;transform:none}
+.cm.is-in .cm__ph:nth-child(2){transition-delay:.08s}.cm.is-in .cm__ph:nth-child(3){transition-delay:.16s}
+.cm__ph:focus:not(:focus-visible),.cm__close:focus:not(:focus-visible){outline:none}
+.cm__ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.cm__ph:hover img{transform:scale(1.05)}
+.cm__type{position:absolute;top:16px;right:16px;padding:5px 14px;border-radius:100px;background:var(--pink);color:#fff;font-weight:700;font-size:14px}
+.cm__more{position:absolute;left:12px;bottom:7px;padding:8px 14px;border-radius:100px;background:rgba(255,255,255,.92);color:var(--ink-2);font-weight:700;font-size:14px}
+.cm__close,.cm__vclose{position:absolute;top:40px;left:40px;z-index:3;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 6px 16px rgba(0,0,0,.18);transition:transform .3s var(--ease)}
+.cm__close span::before,.cm__close span::after,.cm__vclose span::before,.cm__vclose span::after{content:"";position:absolute;top:21px;left:13px;width:18px;height:2px;border-radius:2px;background:var(--ink-2)}
+.cm__close span::before,.cm__vclose span::before{transform:rotate(45deg)}.cm__close span::after,.cm__vclose span::after{transform:rotate(-45deg)}
+.cm__close:hover,.cm__vclose:hover{transform:rotate(90deg)}
+.cm__body{display:flex;justify-content:space-between;align-items:flex-start;margin-top:48px;padding:0 20px}
+.cm__text-col{width:520px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.cm__st{display:flex;gap:6px;align-items:center;font-size:15px;color:var(--muted)}
 .cm__st i{width:8px;height:8px;border-radius:50%;background:#b5afc4}.cm__st i.on{background:#2fa45a}
-.cm__name{font-weight:800;font-size:44px;line-height:1}
-.cm__period{font-size:15px;color:var(--muted);margin-top:-6px}
+.cm__name{font-weight:800;font-size:48px;line-height:1}
+.cm__period{font-size:16px;color:var(--muted)}
 .cm__text{font-weight:300;font-size:18px;line-height:1.5;color:rgba(22,19,42,.8)}
-.cm__money{width:100%;margin-top:6px;padding:22px;border-radius:20px;background:var(--mist-2);border:1px solid var(--card-line)}
-.cm__nums{display:flex;justify-content:space-between;align-items:flex-end}
-.cm__nums p{display:flex;flex-direction:column;line-height:1.2}
-.cm__nums span{font-size:14px;color:var(--muted)}
-.cm__raised b{font-weight:800;font-size:38px;direction:ltr;unicode-bidi:isolate}
-.cm__goal{align-items:flex-end}
-.cm__goal b{font-weight:700;font-size:22px;color:rgba(22,19,42,.7);direction:ltr;unicode-bidi:isolate}
+.cm__cta{margin-top:14px;padding:18px 34px;border-radius:14px;background:var(--pink);color:#fff;font-weight:700;font-size:18px;line-height:1.4;box-shadow:0 10px 24px rgba(219,76,153,.3);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.cm__cta:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(219,76,153,.45)}
+.cm__nums-col{width:540px;display:flex;flex-direction:column;gap:20px}
+.cm__money{position:relative;height:220px;border-radius:24px;background:var(--mist-2);border:1px solid var(--card-line);display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 29px}
+.cm__ring{position:relative;width:160px;height:160px;order:2}
+.cm__ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.cm__ring circle{fill:none;stroke-width:12.8}
+.cm__ring .track{stroke:#e4dfee}
+.cm__ring .arc{stroke:url(#cmGrad);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.4s var(--ease) .3s}
+.cm.is-in .cm__ring .arc{stroke-dashoffset:calc(100 - var(--p,0))}
+.cm__ring p{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.cm__pct{font-weight:800;font-size:40px;color:var(--ink)}
+.cm__ring p span{font-size:14px;color:var(--muted)}
+.cm__nums{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:-16px}
+.cm__nums p{display:flex;line-height:1.25}
+.cm__raised{flex-direction:column;align-items:flex-start;gap:4px}
+.cm__raised span{font-size:15px;color:var(--muted)}
+.cm__raised b{font-weight:800;font-size:44px;line-height:1;direction:ltr;unicode-bidi:isolate}
+.cm__goal{gap:6px;font-size:18px;align-items:baseline}
+.cm__goal span{color:var(--muted)}
+.cm__goal b{font-weight:700;color:rgba(22,19,42,.7);direction:ltr;unicode-bidi:isolate}
 .cm__nums small{font-size:.45em;font-weight:500;color:var(--muted)}
-.cm__bar{position:relative;height:10px;margin-top:14px;border-radius:10px;background:#e4dfee;overflow:hidden}
-.cm__bar i{position:absolute;inset:0 0 0 auto;width:0;border-radius:10px;background:var(--brand-grad);transition:width 1.4s var(--ease) .25s}
-.cm.is-in .cm__bar i{width:var(--w)}
-.cm__pctrow{margin-top:8px;font-size:14px;color:var(--muted)}
-.cm__pct{font-weight:800;color:var(--pink)}
-.cm__stats{width:100%;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.cm__stats div{display:flex;flex-direction:column;padding:14px 16px;border-radius:16px;border:1px solid var(--card-line)}
-.cm__stats b{font-weight:800;font-size:26px;line-height:1.2;color:var(--purple)}
+.cm__stats{display:grid;grid-template-columns:repeat(4,1fr)}
+.cm__stats div{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.cm__stats b{font-weight:800;font-size:30px;line-height:1.3;color:var(--purple)}
 .cm__stats span{font-size:14px;color:var(--muted)}
-.cm__cta{margin-top:6px}
+/* photo viewer inside the popup */
+.cm__viewer{position:absolute;inset:0;z-index:5;background:#0e081e;display:grid;place-items:center}
+.cm__viewer[hidden]{display:none}
+.cm__viewer img{position:absolute;top:40px;left:100px;width:calc(100% - 200px);height:calc(100% - 80px);object-fit:contain}
+.cm__viewer img.swap{animation:cmswap .5s var(--ease)}
+@keyframes cmswap{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
+.cm__nav{position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.3);transition:background-color .3s}
+.cm__nav:hover{background:rgba(255,255,255,.25)}
+.cm__nav::before{content:"";position:absolute;top:19px;width:12px;height:12px;border-top:2.2px solid #fff;border-left:2.2px solid #fff}
+.cm__prev{right:28px}.cm__prev::before{right:22px;transform:rotate(135deg)}
+.cm__next{left:28px}.cm__next::before{left:22px;transform:rotate(-45deg)}
+.cm__count{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:rgba(255,255,255,.7);font-size:14px;direction:ltr}
 
 /* ===== 7 · About (option 2 layout) ===== */
 .about{background:#fff}
@@ -590,14 +611,27 @@ body.at-contact .sticky{opacity:0;pointer-events:none} /* the contact section ha
 
   /* campaign popup: full-screen sheet */
   .cm{padding:0}
-  .cm__box{width:100%;margin:0;min-height:100%;grid-template-columns:1fr;border-radius:0}
-  .cm__gallery{order:0}
-  .cm__main{min-height:260px}
-  .cm__thumbs button{height:64px}
-  .cm__body{padding:26px var(--gut) 34px}
+  .cm__box{width:100%;min-height:100%;margin:0;padding:16px 16px 34px;border-radius:0}
+  .cm__gallery{height:220px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px;scrollbar-width:none}
+  .cm__ph,.cm__ph--big{flex:0 0 78%;height:220px;scroll-snap-align:start}
+  .cm__close,.cm__vclose{top:28px;left:28px}
+  .cm__body{flex-direction:column;gap:28px;margin-top:24px;padding:0}
+  .cm__text-col,.cm__nums-col{width:100%}
   .cm__name{font-size:34px}
-  .cm__raised b{font-size:30px}
-  .cm__cta{width:100%;justify-content:center}
+  .cm__cta{align-self:stretch;text-align:center}
+  .cm__money{height:auto;padding:20px;gap:12px}
+  .cm__ring{width:110px;height:110px}
+  .cm__pct{font-size:28px}
+  .cm__raised b{font-size:clamp(24px,7.4vw,32px)}
+  .cm__goal{font-size:15px}
+  .cm__nums{margin-top:0}
+  .cm__stats{grid-template-columns:repeat(2,1fr);gap:16px 10px}
+  .cm__stats b{font-size:26px}
+  .cm__viewer img{top:80px;left:0;width:100%;height:calc(100% - 160px)}
+  .cm__nav{width:44px;height:44px;margin-top:-22px}
+  .cm__nav::before{top:15px}
+  .cm__prev{right:10px}.cm__next{left:10px}
+  .cm__prev::before{right:18px}.cm__next::before{left:18px}
   .camp__more{width:42px;height:42px}
 
   /* contact */
@@ -836,29 +870,39 @@ body.at-contact .sticky{opacity:0;pointer-events:none} /* the contact section ha
   </div>
 </section>
 
-<!-- Campaign popup (filled from CAMPAIGNS[i].details) -->
+<!-- Campaign popup (filled from CAMPAIGNS[i].details) · Figma: אפשרות 2 · כרטיס אור עם גלריה -->
 <dialog class="cm" id="campModal" aria-labelledby="cmName">
-  <div class="cm__box">
+  <div class="cm__box" tabindex="-1" autofocus>
+    <div class="cm__gallery"></div>
     <button class="cm__close" type="button" aria-label="סגירה"><span aria-hidden="true"></span></button>
-    <div class="cm__gallery">
-      <figure class="cm__main"><img src="" alt=""></figure>
-      <div class="cm__thumbs"></div>
-    </div>
     <div class="cm__body">
-      <div class="cm__meta"><span class="cm__type"></span><span class="cm__st"></span></div>
-      <h3 class="cm__name" id="cmName"></h3>
-      <p class="cm__period"></p>
-      <p class="cm__text"></p>
-      <div class="cm__money">
-        <div class="cm__nums">
-          <p class="cm__raised"><span>גויס</span><b></b></p>
-          <p class="cm__goal"><span>היעד</span><b></b></p>
-        </div>
-        <div class="cm__bar" role="progressbar" aria-label="אחוז מהיעד" aria-valuemin="0" aria-valuemax="100"><i></i></div>
-        <p class="cm__pctrow"><span class="cm__pct"></span> מהיעד</p>
+      <div class="cm__text-col">
+        <p class="cm__st"></p>
+        <h3 class="cm__name" id="cmName"></h3>
+        <p class="cm__period"></p>
+        <p class="cm__text"></p>
+        <a class="cm__cta" href="#contact" onclick="document.getElementById('campModal').close()">רוצים קמפיין כזה?</a>
       </div>
-      <div class="cm__stats"></div>
-      <a class="btn btn-pink cm__cta" href="#contact" onclick="document.getElementById('campModal').close()"><span>רוצים קמפיין כזה?</span><span aria-hidden="true">←</span></a>
+      <div class="cm__nums-col">
+        <div class="cm__money">
+          <div class="cm__ring" role="progressbar" aria-label="אחוז מהיעד" aria-valuemin="0" aria-valuemax="100">
+            <svg viewBox="0 0 160 160" aria-hidden="true"><defs><linearGradient id="cmGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f7cc0"/><stop offset=".5" stop-color="#5c3f98"/><stop offset="1" stop-color="#db4c99"/></linearGradient></defs><circle class="track" cx="80" cy="80" r="73.6"/><circle class="arc" cx="80" cy="80" r="73.6" pathLength="100"/></svg>
+            <p><b class="cm__pct"></b><span>מהיעד</span></p>
+          </div>
+          <div class="cm__nums">
+            <p class="cm__raised"><span>גויס</span><b></b></p>
+            <p class="cm__goal"><span>יעד:</span><b></b></p>
+          </div>
+        </div>
+        <div class="cm__stats"></div>
+      </div>
+    </div>
+    <div class="cm__viewer" hidden>
+      <img src="" alt="תמונה מהקמפיין">
+      <button class="cm__vclose" type="button" aria-label="חזרה לפרטי הקמפיין"><span aria-hidden="true"></span></button>
+      <button class="cm__nav cm__prev" type="button" aria-label="התמונה הקודמת"></button>
+      <button class="cm__nav cm__next" type="button" aria-label="התמונה הבאה"></button>
+      <p class="cm__count"></p>
     </div>
   </div>
 </dialog>
@@ -942,7 +986,7 @@ const CAMPAIGNS=[
     text:'דינר לבניית היכל בית המדרש החדש. נפגשנו עם כל קבוצה בקהילה בנפרד, וליווינו את ההנהלה עד שהכסף נכנס לקופה.',
     goal:1500000,raised:1720000,
     stats:[['420','משתתפים בדינר'],['86%','נגבה במזומן'],['6','שבועות הכנה'],['38','מתנדבים בשטח']],
-    photos:['assets/campaigns/c-dinner.jpg','assets/campaigns/c-hall.jpg','assets/campaigns/c-talk.jpg']}},
+    photos:['assets/campaigns/c-hall.jpg','assets/type-standing.jpg','assets/type-crowd.jpg','assets/campaigns/c-dinner.jpg','assets/campaigns/c-talk.jpg','assets/campaigns/c-field.jpg']}},
   {name:'שם המוסד',type:'standing',active:false},
   {name:'שם המוסד',type:'crowd',active:false,details:{
     period:'טבת תשפ״ו · 36 שעות',
@@ -969,40 +1013,43 @@ document.querySelector('.band').insertAdjacentHTML('beforeend',CAMPAIGNS.map((c,
     ${c.details?`<button class="camp__more" type="button" data-i="${i}" aria-haspopup="dialog" aria-label="פרטים על הקמפיין של ${c.name}">${ARROW}</button>`:''}
   </article>`).join(''));
 
-/* Campaign popup */
-const cm=document.getElementById('campModal');
+/* Campaign popup (Figma: אפשרות 2 · כרטיס אור עם גלריה) */
+const cm=document.getElementById('campModal'),cmView=cm.querySelector('.cm__viewer');
 const ils=n=>'₪'+Math.round(n).toLocaleString('he-IL');
+let cmPhotos=[],cmAt=0;
+function showPhoto(k){cmAt=(k+cmPhotos.length)%cmPhotos.length;const im=cmView.querySelector('img');im.classList.remove('swap');void im.offsetWidth;im.src=cmPhotos[cmAt];im.classList.add('swap');cmView.querySelector('.cm__count').textContent=`${cmAt+1} / ${cmPhotos.length}`;}
+function openViewer(k){cmView.hidden=false;showPhoto(k);cmView.querySelector('.cm__vclose').focus();}
+function closeViewer(){cmView.hidden=true;}
 function openCamp(i,btn){
-  const c=CAMPAIGNS[i],d=c.details,pct=Math.round(d.raised/d.goal*100);
-  cm.querySelector('.cm__type').textContent=TYPES[c.type][0];
-  cm.querySelector('.cm__type').className='cm__type '+TYPES[c.type][1];
+  const c=CAMPAIGNS[i],d=c.details,pct=Math.round(d.raised/d.goal*100),u=d.unit?` <small>${d.unit}</small>`:'';
+  cmPhotos=d.photos;
+  const g=cm.querySelector('.cm__gallery');
+  g.innerHTML=d.photos.slice(0,3).map((src,k)=>`<button type="button" class="cm__ph${k?'':' cm__ph--big'}" aria-label="פתיחת תמונה ${k+1}"><img src="${src}" alt="">${k?'':`<span class="cm__type">${TYPES[c.type][0]}</span>`}${k===2&&d.photos.length>3?`<span class="cm__more">+${d.photos.length-3} תמונות</span>`:''}</button>`).join('');
+  g.querySelectorAll('.cm__ph').forEach((b,k)=>b.addEventListener('click',()=>openViewer(k)));
   cm.querySelector('.cm__st').innerHTML=`<i class="${c.active?'on':''}" aria-hidden="true"></i>${c.active?'פעיל':'הסתיים'}`;
   cm.querySelector('.cm__name').textContent=c.name;
-  cm.querySelector('.cm__period').textContent=d.period;
+  cm.querySelector('.cm__period').textContent=`${TYPES[c.type][0]} · ${d.period}`;
   cm.querySelector('.cm__text').textContent=d.text;
-  const u=d.unit?` <small>${d.unit}</small>`:'';
   cm.querySelector('.cm__raised b').innerHTML=ils(d.raised)+u;
   cm.querySelector('.cm__goal b').innerHTML=ils(d.goal)+u;
   cm.querySelector('.cm__pct').textContent=pct+'%';
-  cm.querySelector('.cm__bar').setAttribute('aria-valuenow',pct);
-  cm.querySelector('.cm__bar i').style.setProperty('--w',Math.min(pct,100)+'%');
+  cm.querySelector('.cm__ring').setAttribute('aria-valuenow',pct);
+  cm.querySelector('.cm__ring .arc').style.setProperty('--p',Math.min(pct,100));
   cm.querySelector('.cm__stats').innerHTML=d.stats.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
-  const main=cm.querySelector('.cm__main img'),thumbs=cm.querySelector('.cm__thumbs');
-  main.src=d.photos[0];main.alt='תמונה מהקמפיין';
-  thumbs.innerHTML=d.photos.map((p,k)=>`<button type="button" aria-label="תמונה ${k+1}"${k?'':' aria-current="true"'}><img src="${p}" alt=""></button>`).join('');
-  thumbs.querySelectorAll('button').forEach((b,k)=>b.addEventListener('click',()=>{
-    thumbs.querySelectorAll('button').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','true');
-    main.classList.remove('swap');void main.offsetWidth;main.src=d.photos[k];main.classList.add('swap');
-  }));
-  cm.returnTo=btn;
-  cm.classList.remove('is-in');
+  closeViewer();
+  cm.returnTo=btn;cm.classList.remove('is-in');
   cm.showModal();document.documentElement.classList.add('modal-open');
-  requestAnimationFrame(()=>cm.classList.add('is-in'));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>cm.classList.add('is-in')));
 }
 document.querySelectorAll('.camp__more').forEach(b=>b.addEventListener('click',()=>openCamp(+b.dataset.i,b)));
 cm.querySelector('.cm__close').addEventListener('click',()=>cm.close());
+cm.querySelector('.cm__vclose').addEventListener('click',closeViewer);
+cm.querySelector('.cm__prev').addEventListener('click',()=>showPhoto(cmAt-1));
+cm.querySelector('.cm__next').addEventListener('click',()=>showPhoto(cmAt+1));
+cm.addEventListener('cancel',e=>{if(!cmView.hidden){e.preventDefault();closeViewer();}}); // Esc closes the photo first
+cm.addEventListener('keydown',e=>{if(cmView.hidden)return;if(e.key==='ArrowLeft')showPhoto(cmAt+1);if(e.key==='ArrowRight')showPhoto(cmAt-1);});
 cm.addEventListener('click',e=>{if(e.target===cm)cm.close();}); // click on the backdrop
-cm.addEventListener('close',()=>{document.documentElement.classList.remove('modal-open');cm.classList.remove('is-in');cm.returnTo&&cm.returnTo.focus();});
+cm.addEventListener('close',()=>{document.documentElement.classList.remove('modal-open');cm.classList.remove('is-in');closeViewer();cm.returnTo&&cm.returnTo.focus();});
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   const f=b.dataset.filter;
